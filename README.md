@@ -5,9 +5,8 @@ map with a shared rendering engine. The project takes its name from cartographer
 Gerardus Mercator.
 
 The planned architecture separates geodesy, camera controls and scene preparation
-from the wgpu renderer and the egui widget. Applications such as
-[Ortelia](https://github.com/VincentBonnafous31/ortelia) will be able to use
-Mercatia as a standalone dependency.
+from the wgpu renderer and the egui widget. Rust applications will be able to use
+Mercatia independently, with or without egui.
 
 The first prototype will measure frame rate and memory use while rendering
 and selecting polygons draped over terrain. No Rust crate is available yet.
