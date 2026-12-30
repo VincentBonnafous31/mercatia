@@ -1,0 +1,5 @@
+﻿"Case","HostKind","Picks","MaxSelectionM","MaxRasterPx"
+"ridge","standalone","4",,"0.471135"
+"ridge","integrated","4",,"0.471135"
+"precision","standalone","10","0.02441955","0"
+"precision","integrated","10","0.02441955","0"
