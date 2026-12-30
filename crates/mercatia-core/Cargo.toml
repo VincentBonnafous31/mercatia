@@ -1,0 +1,17 @@
+[package]
+name = "mercatia-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+glam.workspace = true
+earcutr.workspace = true
+rstar.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+image.workspace = true

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "pid": 432,
+  "os": "linux",
+  "arch": "x86_64",
+  "optimized": true,
+  "seed": 1,
+  "scenarios": [
+    "B",
+    "A",
+    "C"
+  ],
+  "physical_viewport": [
+    1920,
+    1080
+  ],
+  "gpu": "D3D12 (NVIDIA GeForce RTX 5060 Ti)",
+  "driver": " 4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+  "backend": "Gl",
+  "upload_bytes": 16777216,
+  "moving_vertices": 90000,
+  "stationary_vertices": 350000,
+  "estimated_utc_start_ns": 1798613552631096028
+}

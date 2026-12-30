@@ -1,0 +1,1008 @@
+{
+  "backend": "Gl",
+  "driver": " 4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+  "gpu": "D3D12 (NVIDIA GeForce RTX 5060 Ti)",
+  "optimized": true,
+  "physical_viewport": [
+    1920,
+    1080
+  ],
+  "scenarios": [
+    {
+      "criteria": [
+        {
+          "evidence": [],
+          "id": "SC-003",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-005",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-006",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-007",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Failed"
+        }
+      ],
+      "passes": [
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Unmeasured"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 1064293797,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 0,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        },
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Failed"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 914996781,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 1,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        },
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Failed"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 901712889,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 2,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        },
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Failed"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 912027138,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 3,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        }
+      ],
+      "scenario": "B"
+    },
+    {
+      "criteria": [
+        {
+          "evidence": [],
+          "id": "SC-003",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-005",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-006",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-007",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Failed"
+        }
+      ],
+      "passes": [
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Unmeasured"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 855557432,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 0,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        },
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Failed"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 846897159,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 1,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        },
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Failed"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 853529972,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 2,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        },
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Failed"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 845805070,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 3,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        }
+      ],
+      "scenario": "A"
+    },
+    {
+      "criteria": [
+        {
+          "evidence": [],
+          "id": "SC-003",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-005",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-006",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-007",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Failed"
+        }
+      ],
+      "passes": [
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Unmeasured"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 904436417,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 0,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        },
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Failed"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 900831968,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 1,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        },
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Failed"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 903924213,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 2,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        },
+        {
+          "click_latency_p95_ns": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Failed"
+            }
+          ],
+          "first_full_detail_submission_ns": null,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "incidents": [
+            "invalid data: scripted globe requires 1920 by 1080 physical pixels inside the host, available 800 by 600"
+          ],
+          "input_matches": 0,
+          "input_total": 0,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 904107347,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "positioning",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "navigation",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "stationary",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": null,
+              "memory": null,
+              "phase": "editing",
+              "submitted_frames": 0
+            }
+          ],
+          "repetition": 3,
+          "valid_protocol": false,
+          "visual_candidate_count": 0
+        }
+      ],
+      "scenario": "C"
+    }
+  ],
+  "schema_version": 1,
+  "seed": 1,
+  "system": "linux"
+}

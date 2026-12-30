@@ -22,10 +22,10 @@ fonctionnalité. Échanger en français, écrire le code, la rustdoc et les comm
 
 ## Choix du modèle dans Codex
 
-Évaluer chaque demande selon sa difficulté, ses risques et son périmètre.
-Par défaut, recommander GPT-6.2 Sol avec un effort Medium.
-Lorsqu’un autre réglage apporte un bénéfice significatif, le proposer en une phrase
-au début de la tâche avec sa justification. Éviter les rappels répétitifs.
+Avant de commencer chaque nouvelle tâche, annoncer au Product Owner le modèle et
+le niveau de raisonnement conseillés, avec une justification brève. Le faire aussi
+lorsque le réglage recommandé reste le même. Une annonce suffit pour les étapes
+internes de la même tâche. Par défaut, recommander GPT-6.2 Sol avec un effort Medium.
 Poursuivre avec le modèle actif sans attendre de confirmation, sauf demande contraire.
 Ne jamais annoncer un changement de modèle sans pouvoir le vérifier.
 
