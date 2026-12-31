@@ -1,0 +1,23 @@
+﻿{
+    "path":  "target/002-wsl-final-EXAIKz",
+    "modes":  {
+                  "geometry":  {
+                                   "log_sha256":  "2ef25917b476193a0c24dbd3af5747b2b4404dee29278af784f47fa8d5bde373",
+                                   "capture_sha256":  "86bf052231645b7be0aace98842199fdba655bf350a583776f1d9b73abf34ecf",
+                                   "ipv4_ipv6_sockets":  0,
+                                   "complete_after_60_seconds":  false
+                               },
+                  "textures":  {
+                                   "log_sha256":  "c76365ffc3d803e89a6d3d128ecbbd9c4169b264b051114ad4839809ab7aefc5",
+                                   "capture_sha256":  "4494ef931d2dfa82feb060b92c9ef04f512ba11ec2e2c4d6fd7695042edb24cd",
+                                   "ipv4_ipv6_sockets":  0,
+                                   "complete_after_60_seconds":  false
+                               },
+                  "hybrid":  {
+                                 "log_sha256":  "e51e50429ff5979f03f037494a65606bdea38002dd39c15d389697e85d3dd2c0",
+                                 "capture_sha256":  "7d30cb864f786b4a117e21d77add95e73554dfebafa69233108d8a7bb44559ec",
+                                 "ipv4_ipv6_sockets":  0,
+                                 "complete_after_60_seconds":  false
+                             }
+              }
+}

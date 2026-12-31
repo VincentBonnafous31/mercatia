@@ -244,8 +244,8 @@ impl PreparedScene {
             surface,
             surface_revision,
             line_width_m,
-            options.max_vertices,
-            false,
+            (options.max_vertices, false),
+            || false,
         )
     }
 
@@ -256,6 +256,7 @@ impl PreparedScene {
         surface: &impl Surface,
         surface_revision: u64,
         detail: Detail,
+        cancelled: impl Fn() -> bool,
     ) -> Result<Vec<BatchId>> {
         let is_local = |object: &Object| {
             Some(object.id()) == scene.selected() || Some(object.id()) == scene.hovered()
@@ -271,14 +272,21 @@ impl PreparedScene {
                 .then_with(|| a.0.id().cmp(&b.0.id()))
         });
         self.update_objects(
-            candidates
-                .into_iter()
-                .map(|(object, local, _)| (object, detail.options(local))),
+            candidates.into_iter().map(|(object, local, _)| {
+                let mut options = detail.options(local);
+                let bounds = object.bounds();
+                if bounds.latitude.abs() + bounds.angular_radius >= 75.0 {
+                    // Keep the draping control's established edge tolerance at
+                    // high latitudes where the source terrain grid converges.
+                    options.max_edge_m = options.max_edge_m.min(1_024.0);
+                }
+                (object, options)
+            }),
             surface,
             surface_revision,
             detail.line_width(),
-            detail.vertex_limit(),
-            true,
+            (detail.vertex_limit(), true),
+            cancelled,
         )
     }
 
@@ -288,8 +296,8 @@ impl PreparedScene {
         surface: &impl Surface,
         surface_revision: u64,
         line_width_m: f64,
-        vertex_limit: usize,
-        bounded: bool,
+        (vertex_limit, bounded): (usize, bool),
+        cancelled: impl Fn() -> bool,
     ) -> Result<Vec<BatchId>> {
         if !line_width_m.is_finite() || line_width_m <= 0.0 {
             return Err(Error::InvalidGeometry("invalid render line width"));
@@ -301,6 +309,9 @@ impl PreparedScene {
         let mut count = 0;
         let mut budget_limited = false;
         for (object, options) in objects {
+            if cancelled() {
+                return Err(Error::StaleGeneration);
+            }
             let remaining = vertex_limit - count;
             if remaining < 3 && bounded {
                 budget_limited = true;
@@ -357,6 +368,9 @@ impl PreparedScene {
             }
             dirty.extend(new.fragments.iter().map(|f| f.tile));
             pending.insert(object.id(), Arc::new(new));
+        }
+        if cancelled() {
+            return Err(Error::StaleGeneration);
         }
         let removed: Vec<_> = self
             .objects
@@ -515,6 +529,7 @@ mod tests {
                 &Flat,
                 1,
                 selector.select(&camera, true),
+                || false,
             )
             .unwrap();
         assert!(prepared.budget_limited());
@@ -534,6 +549,7 @@ mod tests {
                 &Flat,
                 1,
                 selector.select(&camera, false),
+                || false,
             )
             .unwrap();
         assert!(!prepared.budget_limited());
@@ -545,5 +561,18 @@ mod tests {
             }
         );
         assert_eq!(scene.selected(), Some(ObjectId(2)));
+        let current = prepared.counts();
+        assert!(matches!(
+            prepared.update_detail(
+                &scene,
+                &Field::new(&camera),
+                &Flat,
+                2,
+                selector.select(&camera, false),
+                || true
+            ),
+            Err(Error::StaleGeneration)
+        ));
+        assert_eq!(prepared.counts(), current);
     }
 }

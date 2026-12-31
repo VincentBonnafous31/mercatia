@@ -43,6 +43,21 @@ class PresentationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "uncertainty"):
             correlate(self.entries, self.rows, "capture.csv")
 
+    def test_present_timestamp_can_precede_the_frame_log(self):
+        rows = self.rows.copy()
+        rows[1] = (210_500_000, 2_000_000)
+        result = correlate(self.entries, rows, "capture.csv")
+        self.assertEqual(result["frames"][0], {"frame": 1, "displayed_ns": 12_500_000})
+
+    def test_adjacent_intervals_can_share_a_candidate_with_one_contiguous_match(self):
+        rows = self.rows.copy()
+        rows[1] = (219_999_950, 1_000_000)
+        result = correlate(self.entries, rows, "capture.csv")
+        self.assertEqual(result["frames"], [
+            {"frame": 1, "displayed_ns": 20_999_950},
+            {"frame": 2, "displayed_ns": None},
+        ])
+
     def test_capture_requires_zero_loss_counts(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "raw.csv"
@@ -53,6 +68,15 @@ class PresentationTests(unittest.TestCase):
                 writer.writerow((12, "0x1", 212_000_000, 1, 0, 1, 0, 0))
             with self.assertRaisesRegex(ValueError, "ETW losses"):
                 read_presentmon(path, 12)
+
+    def test_editing_requires_a_following_ui_boundary(self):
+        closing = {"event": "frame", "phase": "editing", "frame": 4,
+                   "ui_started_ns": 58_000_000, "at_ns": 59_000_000}
+        result = correlate(self.entries + [closing], self.rows + [(260_000_000, None)],
+                           "capture.csv", editing=True)
+        self.assertEqual(result["frames"], [{"frame": 3, "displayed_ns": 57_000_000}])
+        with self.assertRaises(ValueError):
+            correlate(self.entries, self.rows, "capture.csv", editing=True)
 
 
 if __name__ == "__main__":

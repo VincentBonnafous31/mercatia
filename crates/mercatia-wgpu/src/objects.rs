@@ -130,6 +130,14 @@ impl Objects {
         self.bytes
     }
 
+    pub(crate) fn clear(&mut self) {
+        self.batches.clear();
+        self.pending.clear();
+        self.object_refs.clear();
+        self.bytes = 0;
+        self.vertices = 0;
+    }
+
     pub(crate) fn counts(&self) -> ObjectCounts {
         ObjectCounts {
             objects: self.object_refs.len(),
@@ -283,6 +291,7 @@ impl Objects {
         camera: &Camera,
         selected: Option<ObjectId>,
         hovered: Option<ObjectId>,
+        highlights_only: bool,
     ) -> Result<()> {
         let [right, up, forward] = camera.frame();
         let vector = |v: [f64; 3]| [v[0] as f32, v[1] as f32, v[2] as f32, 0.0];
@@ -310,7 +319,7 @@ impl Objects {
                 flags: [
                     u32::from(selected.is_some()),
                     u32::from(hovered.is_some()),
-                    0,
+                    u32::from(highlights_only),
                     0,
                 ],
             };

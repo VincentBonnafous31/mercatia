@@ -28,19 +28,38 @@ pub struct Detail {
     metres_per_pixel: f64,
     active: bool,
     vertices: usize,
+    projected: bool,
 }
 
 impl Detail {
+    pub(crate) fn projected(self) -> bool {
+        self.projected
+    }
+
     pub fn vertex_limit(self) -> usize {
         self.vertices
     }
 
     pub fn options(self, local: bool) -> DrapeOptions {
         let scale = self.metres_per_pixel * if self.active && !local { 4.0 } else { 1.0 };
+        let error = (scale * 0.25).clamp(0.01, 1_000.0);
+        let edge_limit = if self.projected {
+            (8.0 * crate::geodesy::SEMI_MINOR * error)
+                .sqrt()
+                .clamp(1_024.0, 100_000.0)
+        } else {
+            1_024.0
+        };
         DrapeOptions {
             // WGS84 chord sag at a 1 km edge is about 2 cm.
-            max_edge_m: (scale * 8.0).clamp(10.0, 1_024.0),
-            max_error_m: (scale * 0.25).clamp(0.01, 1_000.0),
+            max_edge_m: (scale
+                * if self.projected && scale < 16.0 {
+                    32.0
+                } else {
+                    8.0
+                })
+            .clamp(10.0, edge_limit),
+            max_error_m: error,
             max_depth: 16,
             max_vertices: self.vertices,
         }
@@ -55,6 +74,7 @@ impl Detail {
 pub struct DetailSelector {
     budget: LodBudget,
     bucket: Option<f64>,
+    projected: bool,
 }
 
 impl DetailSelector {
@@ -62,7 +82,12 @@ impl DetailSelector {
         Self {
             budget,
             bucket: None,
+            projected: false,
         }
+    }
+
+    pub(crate) fn set_projected(&mut self, projected: bool) {
+        self.projected = projected;
     }
 
     pub fn select(&mut self, camera: &Camera, active: bool) -> Detail {
@@ -75,6 +100,7 @@ impl DetailSelector {
         Detail {
             metres_per_pixel: bucket,
             active,
+            projected: self.projected,
             vertices: if active {
                 self.budget.moving
             } else {
@@ -99,6 +125,7 @@ pub(crate) fn standard_detail(camera: &Camera) -> Detail {
         metres_per_pixel: bucket(scale(camera)),
         active: false,
         vertices: 1_000_000,
+        projected: false,
     }
 }
 
@@ -199,7 +226,7 @@ impl Field {
         1.0 - delta.normalize_or_zero().dot(self.frame[2])
     }
 
-    fn frustum(&self, center: DVec3, radius: f64) -> bool {
+    pub(crate) fn frustum(&self, center: DVec3, radius: f64) -> bool {
         let delta = center - self.eye;
         let [right, up, forward] = self.frame;
         let depth = delta.dot(forward);

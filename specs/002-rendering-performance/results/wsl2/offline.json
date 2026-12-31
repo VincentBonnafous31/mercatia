@@ -1,0 +1,14 @@
+{
+  "geometry": {
+    "log_sha256": "518bf66dccfeb7d2cf05a1642c68cfc9d6085dd786ac59e01b9e714bce6f5a60",
+    "capture_sha256": "25c67c819c8ffc743045e28ed0de154d3cd695f0873baae366de4bf6fd95da7e"
+  },
+  "textures": {
+    "log_sha256": "b8271653007fc75adcde3ea38d94a00dfc5e65b2f98ebac9b38e367f9cf450e5",
+    "capture_sha256": "db1156a77b9a8fda4e570f843f60533401361290a3ed4033be5bd2e275f9ba43"
+  },
+  "hybrid": {
+    "log_sha256": "ef0487af00645de271f806a01fc87554c0b62cf42eb89388a079d1d45713a100",
+    "capture_sha256": "db1156a77b9a8fda4e570f843f60533401361290a3ed4033be5bd2e275f9ba43"
+  }
+}

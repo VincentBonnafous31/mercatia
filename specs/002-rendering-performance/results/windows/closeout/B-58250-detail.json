@@ -1,0 +1,16 @@
+﻿[
+    {
+        "mode":  "textures",
+        "pose_ms":  58250,
+        "gpu_tracked_bytes":  266553584,
+        "completed":  true,
+        "sha256":  "e54aa696a533a28cf44794cbb6f912ec9d179ac85eebfb279e9c6c4aa000c475"
+    },
+    {
+        "mode":  "hybrid",
+        "pose_ms":  58250,
+        "gpu_tracked_bytes":  262293488,
+        "completed":  true,
+        "sha256":  "e54aa696a533a28cf44794cbb6f912ec9d179ac85eebfb279e9c6c4aa000c475"
+    }
+]

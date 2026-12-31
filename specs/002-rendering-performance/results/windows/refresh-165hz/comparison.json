@@ -1,0 +1,55 @@
+﻿{
+    "executable_sha256":  "436F947405BF19B9106FED5DF696D315E660A100B260D907D314DA60A5E6CCCF",
+    "data_manifest_sha256":  "2DC7B4522A88C15581BC3B0E6B3DC1F7C2C2FAFD78BE5F6BC128254F80E047C3",
+    "source_diff":  [
+                        " M crates/mercatia-core/src/globe.rs",
+                        " M crates/mercatia-core/src/lib.rs",
+                        " M crates/mercatia-core/src/lod.rs",
+                        " M crates/mercatia-core/src/preparation_worker.rs",
+                        " M crates/mercatia-core/src/prepared.rs",
+                        " M crates/mercatia-core/src/scene.rs",
+                        " M crates/mercatia-egui/src/widget.rs",
+                        " M crates/mercatia-wgpu/src/lib.rs",
+                        " M crates/mercatia-wgpu/src/objects.rs",
+                        " M crates/mercatia-wgpu/src/objects.wgsl",
+                        " M crates/mercatia-wgpu/src/renderer.rs",
+                        " M crates/mercatia-wgpu/src/terrain.wgsl",
+                        " M examples/integrated/src/main.rs",
+                        " M examples/integrated/src/measurement/events.rs",
+                        " M examples/integrated/src/report.rs",
+                        " M examples/integrated/src/runner.rs",
+                        " M examples/integrated/src/snapshot.rs",
+                        " M examples/integrated/tests/overlap.rs",
+                        " M examples/integrated/tests/snapshot.rs",
+                        " M examples/standalone/src/main.rs",
+                        " M fixtures/s5/capture-presentmon.ps1",
+                        " M fixtures/s5/correlate_presentmon.py",
+                        " M fixtures/s5/test_correlate_presentmon.py"
+                    ],
+    "base_commit":  "edd1558dbcd2adba55225e03feb1c7054496c9f2",
+    "displays":  [
+                     {
+                         "Name":  "AMD Radeon(TM) Graphics",
+                         "DriverVersion":  "32.0.21030.2001",
+                         "CurrentHorizontalResolution":  1920,
+                         "CurrentVerticalResolution":  1080,
+                         "CurrentRefreshRate":  60
+                     },
+                     {
+                         "Name":  "NVIDIA GeForce RTX 5060 Ti",
+                         "DriverVersion":  "32.0.16.1088",
+                         "CurrentHorizontalResolution":  1920,
+                         "CurrentVerticalResolution":  1080,
+                         "CurrentRefreshRate":  165
+                     }
+                 ],
+    "modes":  [
+                  "s5",
+                  "geometry",
+                  "textures",
+                  "hybrid"
+              ],
+    "cache_start":  "empty per mode; reused for subsequent passages within a profile",
+    "application_only":  false,
+    "qualification_first":  true
+}

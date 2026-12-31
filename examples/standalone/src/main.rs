@@ -2,8 +2,8 @@ mod pointer;
 #[path = "../../validation_view.rs"]
 mod validation_view;
 
-use mercatia_core::{camera::Viewport, error::Error, globe::Globe};
-use mercatia_wgpu::renderer::{OUTPUT_FORMAT, Renderer};
+use mercatia_core::{camera::Viewport, globe::Globe};
+use mercatia_wgpu::renderer::{OUTPUT_FORMAT, RenderMode, Renderer};
 use pointer::Pointer;
 use std::{path::PathBuf, sync::Arc};
 use winit::{
@@ -41,6 +41,7 @@ impl View {
         focus: Option<(f64, f64, f64)>,
         orbit: Option<&Orbit>,
         trace_picks: bool,
+        mode: RenderMode,
     ) -> Result<Self, AnyError> {
         let window = Arc::new(
             event_loop.create_window(
@@ -80,13 +81,14 @@ impl View {
         if let Some(orbit) = orbit {
             orbit.apply(&mut globe)?;
         }
-        let renderer = Renderer::new(
+        let mut renderer = Renderer::new(
             &device,
             &queue,
             [config.width, config.height],
             OUTPUT_FORMAT,
             256 * 1024 * 1024,
         )?;
+        renderer.configure_render_mode(&mut globe, mode)?;
         let blitter = wgpu::util::TextureBlitter::new(&device, config.format);
         Ok(Self {
             window,
@@ -142,13 +144,6 @@ impl View {
                 return Err(error.into());
             }
         }
-        match self.globe.prepare_objects() {
-            Ok(changed) => self
-                .renderer
-                .sync_objects(self.globe.prepared_scene(), &changed)?,
-            Err(Error::MissingCoverage) => {}
-            Err(error) => return Err(error.into()),
-        }
         let before = (self.globe.scene.hovered(), self.globe.scene.selected());
         if let Some(pixel) = self.pointer.position {
             self.globe.point(pixel, false)?;
@@ -169,9 +164,8 @@ impl View {
                 after.1.map(|id| id.0),
             ));
         }
-        self.renderer.render(&self.globe.camera, &visible)?;
         self.renderer
-            .render_objects(&self.globe.camera, &self.globe.scene)?;
+            .render_globe(&mut self.globe, &visible, 16 * 1024 * 1024)?;
         let view = frame.texture.create_view(&Default::default());
         let mut encoder = self
             .renderer
@@ -196,6 +190,7 @@ struct App {
     focus: Option<(f64, f64, f64)>,
     orbit: Option<Orbit>,
     trace_picks: bool,
+    mode: RenderMode,
     view: Option<View>,
     error: Option<String>,
     limit: Option<u64>,
@@ -210,6 +205,7 @@ impl ApplicationHandler for App {
                 self.focus,
                 self.orbit.as_ref(),
                 self.trace_picks,
+                self.mode,
             ) {
                 Ok(view) => {
                     view.window.request_redraw();
@@ -321,6 +317,7 @@ fn run() -> Result<(), AnyError> {
         println!("Click to select, drag to rotate, right drag to tilt, wheel to zoom.");
         println!("1: regional controls, 2: antimeridian, 3: pole, R: reset, Esc: close.");
         println!("Validation options: --orbit LON,LAT,DISTANCE,HEADING,TILT --trace-picks");
+        println!("Object render mode: --render-mode s5|geometry|textures|hybrid");
         return Ok(());
     }
     let value = |name: &str| {
@@ -357,6 +354,14 @@ fn run() -> Result<(), AnyError> {
             .then(|| -> Result<_, AnyError> { Ok(Orbit::parse(&value("--orbit")?)?) })
             .transpose()?,
         trace_picks: args.iter().any(|a| a == "--trace-picks"),
+        mode: args
+            .iter()
+            .any(|a| a == "--render-mode")
+            .then(|| value("--render-mode"))
+            .transpose()?
+            .map(|mode| mode.parse())
+            .transpose()?
+            .unwrap_or_default(),
         view: None,
         error: None,
         limit,

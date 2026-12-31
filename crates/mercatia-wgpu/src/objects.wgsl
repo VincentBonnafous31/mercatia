@@ -30,5 +30,6 @@ struct Vertex {
     if in.distance > camera.projection.w { discard; }
     if camera.flags.x != 0u && all(in.object == camera.ids.xy) { return vec4<f32>(1.0, 0.3, 0.7, 1.0); }
     if camera.flags.y != 0u && all(in.object == camera.ids.zw) { return vec4<f32>(1.0, 1.0, 0.55, 1.0); }
+    if camera.flags.z != 0u { discard; }
     return in.color;
 }

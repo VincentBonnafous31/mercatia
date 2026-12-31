@@ -18,6 +18,37 @@ use std::{
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 const SECOND: u64 = 1_000_000_000;
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn feedback_needs_a_correct_identity_and_a_conservative_deadline() {
+        let inputs = BTreeMap::from([
+            (0, (1_000, Action::Hover, true)),
+            (1, (1_000, Action::Hover, true)),
+            (2, (1_000, Action::Hover, false)),
+            (3, (1_000, Action::Hover, true)),
+            (4, (1_000, Action::Hover, true)),
+            (5, (1_000, Action::Click, true)),
+        ]);
+        let feedback = BTreeMap::from([
+            (0, 100_000_900),
+            (1, 100_000_901),
+            (2, 1_500),
+            (4, 999),
+            (5, 1_500),
+        ]);
+        let hover = feedback_stats(&inputs, &feedback, Action::Hover, 100);
+        assert_eq!(hover.total, 5);
+        assert_eq!(hover.within_100_ms, 1);
+        assert_eq!(hover.p95_ns, None);
+        let click = feedback_stats(&inputs, &feedback, Action::Click, 100);
+        assert_eq!(click.within_100_ms, 1);
+        assert_eq!(click.p95_ns, Some(600));
+    }
+}
+
 #[derive(Debug, Serialize)]
 pub struct Pacing {
     pub frames: usize,
@@ -72,6 +103,8 @@ pub fn timing_verdict(valid_protocol: bool, result: Option<bool>) -> Verdict {
 #[derive(Deserialize)]
 struct Manifest {
     schema_version: u32,
+    #[serde(default)]
+    render_mode: Option<String>,
     os: String,
     gpu: String,
     driver: String,
@@ -124,11 +157,45 @@ struct PassReport {
     observed_dropped_frames: Option<usize>,
     hover_latency_p95_ns: Option<u64>,
     click_latency_p95_ns: Option<u64>,
+    hover_within_100_ms: Option<usize>,
+    click_within_100_ms: Option<usize>,
     first_full_detail_submission_ns: Option<u64>,
     full_detail_display_ns: Option<u64>,
+    edited_display_ns: Option<u64>,
     phases: Vec<PhaseStats>,
     criteria: Vec<Criterion>,
     incidents: Vec<String>,
+}
+
+struct FeedbackStats {
+    total: usize,
+    within_100_ms: usize,
+    p95_ns: Option<u64>,
+}
+
+fn feedback_stats(
+    inputs: &BTreeMap<usize, (u64, Action, bool)>,
+    first_feedback: &BTreeMap<usize, u64>,
+    kind: Action,
+    uncertainty: u64,
+) -> FeedbackStats {
+    let mut values: Vec<_> = inputs
+        .iter()
+        .filter(|(_, (_, action, _))| *action == kind)
+        .map(|(input, (at, _, correct))| {
+            correct
+                .then(|| first_feedback.get(input))
+                .flatten()
+                .and_then(|time| time.checked_sub(*at))
+                .map_or(u64::MAX, |ns| ns.saturating_add(uncertainty))
+        })
+        .collect();
+    values.sort_unstable();
+    FeedbackStats {
+        total: values.len(),
+        within_100_ms: values.partition_point(|&ns| ns <= 100_000_000),
+        p95_ns: percentile(&values, 95).filter(|&value| value != u64::MAX),
+    }
 }
 
 #[derive(Serialize)]
@@ -157,6 +224,8 @@ pub fn write_report(input: &Path, mut output: impl Write) -> Result<()> {
     if manifest.schema_version != 1 {
         return Err("unsupported campaign manifest".into());
     }
+    let render_mode = manifest.render_mode.as_deref().unwrap_or("s5");
+    render_mode.parse::<mercatia_wgpu::renderer::RenderMode>()?;
     let profiles: Vec<_> = [Scenario::B, Scenario::A, Scenario::C]
         .into_iter()
         .filter(|scenario| manifest.scenarios.contains(scenario))
@@ -172,6 +241,7 @@ pub fn write_report(input: &Path, mut output: impl Write) -> Result<()> {
     let report = serde_json::json!({
         "schema_version": 1, "system": manifest.os, "gpu": manifest.gpu, "driver": manifest.driver,
         "backend": manifest.backend, "seed": manifest.seed, "optimized": manifest.optimized,
+        "render_mode": render_mode,
         "physical_viewport": manifest.physical_viewport, "scenarios": profiles,
     });
     serde_json::to_writer_pretty(&mut output, &report)?;
@@ -302,6 +372,9 @@ fn analyze_pass(
                 stop.saturating_sub(nav) >= 60 * SECOND && edit.saturating_sub(stop) >= 5 * SECOND
             });
     let mut submissions = Vec::new();
+    let mut editing = Vec::new();
+    let mut edit_closing_ns = None;
+    let mut edited_frames = BTreeSet::new();
     let mut nav_submissions = Vec::new();
     let mut inputs = BTreeMap::new();
     let mut candidate_inputs = BTreeSet::new();
@@ -318,10 +391,19 @@ fn analyze_pass(
                 counts,
                 full_detail,
                 visual_inputs,
+                edited_representation,
+                ui_started_ns,
                 ..
             } => {
                 if matches!(entry.phase, Phase::Navigation | Phase::Stationary) {
                     submissions.push((*frame, entry.at_ns));
+                }
+                if entry.phase == Phase::Editing {
+                    editing.push((*frame, entry.at_ns));
+                    edit_closing_ns = *ui_started_ns;
+                    if *edited_representation {
+                        edited_frames.insert(*frame);
+                    }
                 }
                 if entry.phase == Phase::Navigation {
                     nav_submissions.push(entry.at_ns);
@@ -402,8 +484,7 @@ fn analyze_pass(
         "Presentation capture and exact frame correlation unavailable".to_string();
     let trace = inputs_trace(
         input,
-        scenario,
-        repetition,
+        &format!("{scenario:?}-{repetition}-presentation.json"),
         &submissions,
         navigation_start,
         edit_start,
@@ -470,25 +551,35 @@ fn analyze_pass(
             }
         }
     }
-    let p95 = |kind| {
-        let mut values: Vec<_> = inputs
-            .iter()
-            .filter(|(_, (_, action, _))| *action == kind)
-            .map(|(input, (at, _, _))| {
-                first_feedback
-                    .get(input)
-                    .and_then(|time| time.checked_sub(*at))
-                    .map_or(u64::MAX, |ns| ns.saturating_add(uncertainty))
-            })
-            .collect();
-        values.sort_unstable();
-        percentile(&values, 95)
-    };
-    let hover = qualified.as_ref().and_then(|_| p95(Action::Hover));
-    let click = qualified.as_ref().and_then(|_| p95(Action::Click));
+    let mut edited_display_ns = None;
+    if !edited_frames.is_empty() && editing.pop().is_some() && edit_ok == Some(true) {
+        let revision_trace = inputs_trace(
+            input,
+            &format!("{scenario:?}-{repetition}-edit-presentation.json"),
+            &editing,
+            edit_start,
+            edit_closing_ns,
+        );
+        match revision_trace {
+            Ok(Some((capture, _))) => {
+                edited_display_ns = capture
+                    .displayed
+                    .into_iter()
+                    .find(|(frame, _)| edited_frames.contains(frame))
+                    .and_then(|(_, at)| edit_start.and_then(|start| at.checked_sub(start)))
+            }
+            Ok(None) => {}
+            Err(error) => incidents.push(format!("Editing presentation unavailable: {error}")),
+        }
+    }
+    let feedback = |kind| feedback_stats(&inputs, &first_feedback, kind, uncertainty);
+    let hover = feedback(Action::Hover);
+    let click = feedback(Action::Click);
     let makes_latency = qualified.as_ref().map(|_| {
-        hover.is_some_and(|ns| ns <= 100_000_000)
-            && click.is_some_and(|ns| ns <= 100_000_000)
+        hover.total == 60
+            && click.total == 30
+            && hover.within_100_ms >= 57
+            && click.within_100_ms >= 29
             && full_detail_display_ns.is_some_and(|ns| ns.saturating_add(uncertainty) <= SECOND)
     });
     let phases: Vec<_> = PHASES.iter().enumerate().map(|(index, &phase)| {
@@ -555,10 +646,13 @@ fn analyze_pass(
         navigation_pacing,
         navigation_segments,
         observed_dropped_frames: qualified.as_ref().map(|capture| capture.dropped),
-        hover_latency_p95_ns: hover.filter(|&value| value != u64::MAX),
-        click_latency_p95_ns: click.filter(|&value| value != u64::MAX),
+        hover_latency_p95_ns: qualified.as_ref().and(hover.p95_ns),
+        click_latency_p95_ns: qualified.as_ref().and(click.p95_ns),
+        hover_within_100_ms: qualified.as_ref().map(|_| hover.within_100_ms),
+        click_within_100_ms: qualified.as_ref().map(|_| click.within_100_ms),
         first_full_detail_submission_ns,
         full_detail_display_ns,
+        edited_display_ns,
         phases,
         criteria,
         incidents,
@@ -567,13 +661,12 @@ fn analyze_pass(
 
 fn inputs_trace(
     input: &Path,
-    scenario: Scenario,
-    repetition: u32,
+    file: &str,
     submissions: &[(u64, u64)],
     from: Option<u64>,
     to: Option<u64>,
 ) -> Result<Option<(Qualified, u64)>> {
-    let path = input.join(format!("{scenario:?}-{repetition}-presentation.json"));
+    let path = input.join(file);
     let trace: Trace = match File::open(path) {
         Ok(file) => serde_json::from_reader(file)?,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),

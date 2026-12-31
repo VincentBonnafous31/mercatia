@@ -1,4 +1,5 @@
 use mercatia_core::{camera::Viewport, globe::Globe, pick_result::PickCoverage, scene::ObjectId};
+use mercatia_wgpu::renderer::RenderMode;
 use std::{
     path::{Path, PathBuf},
     time::{Duration, Instant},
@@ -42,7 +43,29 @@ fn verify_dateline_picks(data: &Path, cache: &Path) {
 #[test]
 #[ignore = "requires a GPU; generates local S5 data and reads back the control captures"]
 fn control_captures_contain_the_expected_objects_and_preserve_the_dateline_hole() {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/dateline-regression");
+    check_controls(RenderMode::S5);
+}
+
+#[test]
+#[ignore = "requires a GPU for the comparison of regional, dateline and polar views"]
+fn experimental_controls_are_visible_at_the_dateline_and_pole() {
+    for mode in [
+        RenderMode::Geometry,
+        RenderMode::Textures,
+        RenderMode::Hybrid,
+    ] {
+        check_controls(mode);
+    }
+}
+
+fn check_controls(mode: RenderMode) {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../target")
+        .join(if mode == RenderMode::S5 {
+            "dateline-regression".into()
+        } else {
+            format!("dateline-regression-{}", mode.name())
+        });
     std::fs::create_dir_all(&root).unwrap();
     let data = root.join("data");
     if !data.exists() {
@@ -51,7 +74,7 @@ fn control_captures_contain_the_expected_objects_and_preserve_the_dateline_hole(
     let output = root.join("capture.png");
     let cache = std::env::var_os("MERCATIA_SNAPSHOT_CACHE")
         .map_or_else(|| root.join("cache"), PathBuf::from);
-    mercatia_demo::snapshot::snapshot(&data, &cache, &output, Some("dateline")).unwrap();
+    mercatia_demo::snapshot::snapshot_mode(&data, &cache, &output, Some("dateline"), mode).unwrap();
     let pixels = image::open(output).unwrap().to_rgba8();
     let yellow = |p: &image::Rgba<u8>| p[0] > 250 && (200..=210).contains(&p[1]) && p[2] < 60;
     let green = |p: &image::Rgba<u8>| p[0] < 60 && p[1] > 220 && (120..=135).contains(&p[2]);
@@ -92,7 +115,7 @@ fn control_captures_contain_the_expected_objects_and_preserve_the_dateline_hole(
         ("pole", &[&orange as &dyn Fn(&image::Rgba<u8>) -> bool][..]),
     ] {
         let output = root.join(format!("capture-{focus}.png"));
-        mercatia_demo::snapshot::snapshot(&data, &cache, &output, Some(focus)).unwrap();
+        mercatia_demo::snapshot::snapshot_mode(&data, &cache, &output, Some(focus), mode).unwrap();
         let pixels = image::open(output).unwrap().to_rgba8();
         for color in colors {
             let count = pixels.pixels().filter(|p| color(p)).count();

@@ -7,9 +7,13 @@ use crate::{
     prepared::{BatchId, PreparedScene},
     scene::Scene,
 };
-use std::sync::{
-    Arc,
-    mpsc::{self, Receiver, SyncSender, TryRecvError},
+use std::{
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+        mpsc::{self, Receiver, SyncSender, TryRecvError},
+    },
+    time::{Duration, Instant},
 };
 
 #[derive(Clone)]
@@ -19,6 +23,7 @@ struct Request {
     surface_revision: u64,
     detail: Option<Detail>,
     moving: bool,
+    cancelled: Arc<AtomicBool>,
 }
 
 impl Request {
@@ -48,11 +53,25 @@ pub(crate) struct View {
 
 pub(crate) struct PreparationWorker {
     requests: Option<SyncSender<(Request, Arc<TileSurface>)>>,
-    results: Receiver<Result<PreparedScene>>,
+    results: Receiver<(Result<PreparedScene>, Duration)>,
     in_flight: Option<Request>,
     completed: Option<Request>,
     completed_ok: bool,
     thread: Option<std::thread::JoinHandle<()>>,
+    timing: PreparationTiming,
+}
+
+/// Cumulative observations of the background object preparation for one globe.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct PreparationTiming {
+    /// Jobs started successfully by the globe.
+    pub submitted: u64,
+    /// Job results received by the globe, including failed and discarded work.
+    pub completed: u64,
+    /// Received results that could not be published because the view changed.
+    pub discarded: u64,
+    /// Time spent preparing the received results, excluding the main-thread poll interval.
+    pub worker_time: Duration,
 }
 
 impl PreparationWorker {
@@ -64,8 +83,9 @@ impl PreparationWorker {
             .spawn(move || {
                 let mut prepared = PreparedScene::default();
                 while let Ok((job, surface)) = jobs.recv() {
+                    let start = Instant::now();
                     let result = prepare(&mut prepared, &job, &surface).map(|()| prepared.clone());
-                    if done.send(result).is_err() {
+                    if done.send((result, start.elapsed())).is_err() {
                         break;
                     }
                 }
@@ -78,6 +98,7 @@ impl PreparationWorker {
             completed: None,
             completed_ok: false,
             thread: Some(thread),
+            timing: PreparationTiming::default(),
         })
     }
 
@@ -93,8 +114,10 @@ impl PreparationWorker {
         let ready = view.settled || (view.moving && !surface.tiles().is_empty());
         if self.in_flight.is_some() {
             match self.results.try_recv() {
-                Ok(result) => {
+                Ok((result, worker_time)) => {
                     let request = self.in_flight.take().ok_or(Error::StaleGeneration)?;
+                    self.timing.completed = self.timing.completed.saturating_add(1);
+                    self.timing.worker_time = self.timing.worker_time.saturating_add(worker_time);
                     if ready
                         && (request.matches(scene, camera, view)
                             || view.moving && request.compatible(scene, view))
@@ -106,16 +129,32 @@ impl PreparationWorker {
                                 changed = next.changes_from(published);
                                 *published = next;
                             }
-                            Err(error) if request.matches(scene, camera, view) => {
+                            Err(error)
+                                if !matches!(error, Error::StaleGeneration)
+                                    && request.matches(scene, camera, view) =>
+                            {
                                 self.completed = Some(request);
                                 self.completed_ok = false;
                                 return Err(error);
                             }
-                            Err(_) => {}
+                            Err(_) => {
+                                self.timing.discarded = self.timing.discarded.saturating_add(1);
+                            }
                         }
+                    } else {
+                        self.timing.discarded = self.timing.discarded.saturating_add(1);
                     }
                 }
-                Err(TryRecvError::Empty) => return Ok(changed),
+                Err(TryRecvError::Empty) => {
+                    if let Some(request) = &self.in_flight
+                        && request.detail.is_some_and(Detail::projected)
+                        && !(request.matches(scene, camera, view)
+                            || view.moving && request.compatible(scene, view))
+                    {
+                        request.cancelled.store(true, Ordering::Relaxed);
+                    }
+                    return Ok(changed);
+                }
                 Err(TryRecvError::Disconnected) => {
                     return Err(Error::InvalidData("object worker stopped".into()));
                 }
@@ -133,6 +172,7 @@ impl PreparationWorker {
                 surface_revision: view.surface_revision,
                 detail: view.detail,
                 moving: view.moving,
+                cancelled: Arc::new(AtomicBool::new(false)),
             };
             self.requests
                 .as_ref()
@@ -142,8 +182,13 @@ impl PreparationWorker {
                     Error::InvalidData(format!("cannot queue object preparation: {error}"))
                 })?;
             self.in_flight = Some(job);
+            self.timing.submitted = self.timing.submitted.saturating_add(1);
         }
         Ok(changed)
+    }
+
+    pub(crate) fn timing(&self) -> PreparationTiming {
+        self.timing
     }
 
     pub(crate) fn current(&self, scene: &Scene, camera: &Camera, view: View) -> bool {
@@ -170,7 +215,14 @@ impl Drop for PreparationWorker {
 fn prepare(prepared: &mut PreparedScene, job: &Request, surface: &TileSurface) -> Result<()> {
     let field = Field::new(&job.camera);
     if let Some(detail) = job.detail {
-        prepared.update_detail(&job.scene, &field, surface, job.surface_revision, detail)?;
+        prepared.update_detail(
+            &job.scene,
+            &field,
+            surface,
+            job.surface_revision,
+            detail,
+            || job.cancelled.load(Ordering::Relaxed),
+        )?;
         return Ok(());
     }
     let visible = job.scene.subset(|object| field.intersects(object));
@@ -265,6 +317,9 @@ mod tests {
                 .all(|batch| batch.object_ids == [ObjectId(2)])
         );
         assert_eq!(replacement.selected(), Some(ObjectId(2)));
+        assert_eq!(worker.timing().submitted, 2);
+        assert_eq!(worker.timing().completed, 2);
+        assert_eq!(worker.timing().discarded, 1);
         assert!(
             worker
                 .update(&replacement, &camera, &surface, view, &mut visible)

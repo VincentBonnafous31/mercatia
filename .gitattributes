@@ -1,3 +1,4 @@
 # Preserve the checksums of Spec Kit templates and skills across platforms.
 .specify/** text eol=lf
 .agents/skills/**/SKILL.md text eol=lf
+fixtures/s5/trace-rendering-offline.sh text eol=lf

@@ -1,0 +1,106 @@
+﻿{
+    "instrument":  {
+                       "provider":  "Microsoft-Windows-Winsock-AFD",
+                       "session":  "MercatiaOffline-fe2182dec7a74ef488fe041ce2e7c8fc",
+                       "events_lost":  0,
+                       "log_buffers_lost":  0,
+                       "real_time_buffers_lost":  0
+                   },
+    "qualified":  true,
+    "ipv4_ipv6_controls":  [
+                               2,
+                               23
+                           ],
+    "applications":  [
+                         {
+                             "label":  "integrated-geometry-cold",
+                             "pid":  35732,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  150
+                         },
+                         {
+                             "label":  "integrated-geometry-warm",
+                             "pid":  25760,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  228
+                         },
+                         {
+                             "label":  "standalone-geometry-cold",
+                             "pid":  12576,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  136
+                         },
+                         {
+                             "label":  "standalone-geometry-warm",
+                             "pid":  8256,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  207
+                         },
+                         {
+                             "label":  "integrated-textures-cold",
+                             "pid":  19640,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  181
+                         },
+                         {
+                             "label":  "integrated-textures-warm",
+                             "pid":  10340,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  245
+                         },
+                         {
+                             "label":  "standalone-textures-cold",
+                             "pid":  27992,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  118
+                         },
+                         {
+                             "label":  "standalone-textures-warm",
+                             "pid":  19460,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  223
+                         },
+                         {
+                             "label":  "integrated-hybrid-cold",
+                             "pid":  13452,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  179
+                         },
+                         {
+                             "label":  "integrated-hybrid-warm",
+                             "pid":  20928,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  260
+                         },
+                         {
+                             "label":  "standalone-hybrid-cold",
+                             "pid":  33300,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  152
+                         },
+                         {
+                             "label":  "standalone-hybrid-warm",
+                             "pid":  14940,
+                             "completed":  true,
+                             "exit_code":  null,
+                             "cache_files":  199
+                         }
+                     ],
+    "app_ip_events":  [
+
+                      ],
+    "data_files":  3607,
+    "data_changes":  0,
+    "passed":  false
+}

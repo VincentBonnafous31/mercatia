@@ -9,6 +9,7 @@ pub mod geometry;
 pub mod globe;
 pub mod loader;
 pub mod lod;
+pub mod overlay;
 pub mod pick_result;
 pub mod picking;
 mod preparation_worker;

@@ -3,6 +3,7 @@ mod validation_view;
 
 use mercatia_core::{camera::Viewport, globe::Globe};
 use mercatia_egui::widget::GlobeWidget;
+use mercatia_wgpu::renderer::RenderMode;
 use std::path::PathBuf;
 type AnyError = Box<dyn std::error::Error + Send + Sync>;
 fn value(args: &[String], name: &str) -> Result<String, AnyError> {
@@ -87,7 +88,7 @@ fn run() -> Result<(), AnyError> {
         );
         println!("mercatia-demo generate-profile --scenario A|B|C --seed N --output FILE");
         println!(
-            "mercatia-demo run --data PATH --cache PATH --output PATH [--scenario A|B|C] [--seed N]"
+            "mercatia-demo run --data PATH --cache PATH --output PATH [--scenario A|B|C] [--seed N] [--render-mode s5|geometry|textures|hybrid]"
         );
         println!("mercatia-demo report --input PATH");
         println!("mercatia-demo calibrate-presentation --data PATH --cache PATH --output PATH");
@@ -116,6 +117,15 @@ fn run() -> Result<(), AnyError> {
             Ok(())
         }
         "run" => {
+            let mode_options = args.iter().filter(|arg| *arg == "--render-mode").count();
+            if mode_options > 1 {
+                return Err("--render-mode can be supplied only once".into());
+            }
+            let mode = if mode_options == 1 {
+                value(&args, "--render-mode")?.parse()?
+            } else {
+                RenderMode::S5
+            };
             let scenario = args
                 .iter()
                 .any(|arg| arg == "--scenario")
@@ -137,17 +147,43 @@ fn run() -> Result<(), AnyError> {
                 &PathBuf::from(value(&args, "--output")?),
                 scenario,
                 seed,
+                mode,
             )
         }
         "snapshot" => {
-            mercatia_demo::snapshot::snapshot(
-                &PathBuf::from(value(&args, "--data")?),
-                &PathBuf::from(value(&args, "--cache")?),
-                &PathBuf::from(value(&args, "--output")?),
-                args.windows(2)
-                    .find(|a| a[0] == "--focus")
-                    .map(|a| a[1].as_str()),
-            )?;
+            let mode = args
+                .iter()
+                .any(|a| a == "--render-mode")
+                .then(|| value(&args, "--render-mode"))
+                .transpose()?
+                .map(|mode| mode.parse())
+                .transpose()?
+                .unwrap_or_default();
+            let data = PathBuf::from(value(&args, "--data")?);
+            let cache = PathBuf::from(value(&args, "--cache")?);
+            let output = PathBuf::from(value(&args, "--output")?);
+            if args.iter().any(|a| a == "--reference") {
+                mercatia_demo::snapshot::snapshot_reference(&data, &cache, &output, mode)?;
+            } else if args.iter().any(|a| a == "--scenario") {
+                mercatia_demo::snapshot::snapshot_profile(
+                    &data,
+                    &cache,
+                    &output,
+                    value(&args, "--scenario")?.parse()?,
+                    value(&args, "--at-ms")?.parse()?,
+                    mode,
+                )?;
+            } else {
+                mercatia_demo::snapshot::snapshot_mode(
+                    &data,
+                    &cache,
+                    &output,
+                    args.windows(2)
+                        .find(|a| a[0] == "--focus")
+                        .map(|a| a[1].as_str()),
+                    mode,
+                )?;
+            }
             Ok(())
         }
         "calibrate-presentation" => mercatia_demo::runner::calibrate(
@@ -178,6 +214,14 @@ fn run() -> Result<(), AnyError> {
             };
             Viewport::new(1280, u32::from(height))?;
             let trace_picks = args.iter().any(|a| a == "--trace-picks");
+            let mode = args
+                .iter()
+                .any(|a| a == "--render-mode")
+                .then(|| value(&args, "--render-mode"))
+                .transpose()?
+                .map(|name| name.parse::<RenderMode>())
+                .transpose()?
+                .unwrap_or_default();
             let options = eframe::NativeOptions {
                 renderer: eframe::Renderer::Wgpu,
                 viewport: egui::ViewportBuilder::default()
@@ -192,7 +236,8 @@ fn run() -> Result<(), AnyError> {
                         .wgpu_render_state
                         .clone()
                         .ok_or("wgpu render state unavailable")?;
-                    let widget = GlobeWidget::new(state, globe)?;
+                    let mut widget = GlobeWidget::new(state, globe)?;
+                    widget.configure_render_mode(mode)?;
                     Ok(Box::new(App {
                         widget,
                         error: None,
