@@ -1,0 +1,50 @@
+{
+  "executable_sha256": "278CBE047CD11DFC1CE8DE71DC71542E6A3A6B19F2C4466489537E53D8DC25D8",
+  "data_manifest_sha256": "2DC7B4522A88C15581BC3B0E6B3DC1F7C2C2FAFD78BE5F6BC128254F80E047C3",
+  "source_diff": [
+    " M crates/mercatia-core/src/globe.rs",
+    " M crates/mercatia-core/src/lib.rs",
+    " M crates/mercatia-core/src/lod.rs",
+    " M crates/mercatia-core/src/preparation_worker.rs",
+    " M crates/mercatia-core/src/prepared.rs",
+    " M crates/mercatia-core/src/scene.rs",
+    " M crates/mercatia-egui/src/widget.rs",
+    " M crates/mercatia-wgpu/src/lib.rs",
+    " M crates/mercatia-wgpu/src/objects.rs",
+    " M crates/mercatia-wgpu/src/objects.wgsl",
+    " M crates/mercatia-wgpu/src/renderer.rs",
+    " M crates/mercatia-wgpu/src/terrain.wgsl",
+    " M examples/integrated/src/main.rs",
+    " M examples/integrated/src/measurement/events.rs",
+    " M examples/integrated/src/report.rs",
+    " M examples/integrated/src/runner.rs",
+    " M examples/integrated/src/snapshot.rs",
+    " M examples/integrated/tests/overlap.rs",
+    " M examples/standalone/src/main.rs"
+  ],
+  "base_commit": "edd1558dbcd2adba55225e03feb1c7054496c9f2",
+  "displays": [
+    {
+      "Name": "AMD Radeon(TM) Graphics",
+      "DriverVersion": "32.0.21030.2001",
+      "CurrentHorizontalResolution": 1920,
+      "CurrentVerticalResolution": 1080,
+      "CurrentRefreshRate": 60
+    },
+    {
+      "Name": "NVIDIA GeForce RTX 5060 Ti",
+      "DriverVersion": "32.0.16.1088",
+      "CurrentHorizontalResolution": 1920,
+      "CurrentVerticalResolution": 1080,
+      "CurrentRefreshRate": 59
+    }
+  ],
+  "modes": [
+    "textures",
+    "hybrid",
+    "geometry",
+    "s5"
+  ],
+  "cache_start": "empty per mode; reused for subsequent passages within a profile",
+  "application_only": true
+}

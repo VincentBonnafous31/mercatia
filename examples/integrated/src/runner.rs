@@ -1,11 +1,11 @@
 //! Integrated S5 campaign with a fixed physical globe viewport.
 use crate::{
     measurement::{
-        events::{self, Event, Observation, Phase},
+        events::{self, Event, Observation, OverlaySample, Phase, PreparationSample},
         memory::{Resident, Sampler},
         schema::Counts,
     },
-    profiles::{Action, Profile, Scenario, VIEWPORT},
+    profiles::{Action, Interaction, Profile, Scenario, VIEWPORT},
 };
 use mercatia_core::{
     camera::Viewport,
@@ -14,6 +14,7 @@ use mercatia_core::{
     scene::ObjectId,
 };
 use mercatia_egui::widget::GlobeWidget;
+use mercatia_wgpu::renderer::RenderMode;
 use serde::Serialize;
 use std::{
     fs::{self, File},
@@ -36,6 +37,7 @@ const QUADS: usize = 50_000;
 #[derive(Serialize)]
 pub(crate) struct Manifest {
     schema_version: u32,
+    render_mode: &'static str,
     pid: u32,
     os: &'static str,
     arch: &'static str,
@@ -57,6 +59,20 @@ fn physical_viewport() -> mercatia_core::error::Result<Viewport> {
     Viewport::new(VIEWPORT[0], VIEWPORT[1])
 }
 
+fn navigation_sample(
+    profile: &Profile,
+    next_input: usize,
+    elapsed_ms: u32,
+) -> (u32, Option<Interaction>) {
+    let input = profile
+        .interactions()
+        .get(next_input)
+        .copied()
+        .filter(|input| elapsed_ms >= input.at_ms);
+    // The recipe's pointer pixel and expected hit belong to the same pose.
+    (input.map_or(elapsed_ms, |input| input.at_ms), input)
+}
+
 struct Plan {
     data: PathBuf,
     cache: PathBuf,
@@ -64,6 +80,7 @@ struct Plan {
     scenarios: Vec<Scenario>,
     seed: u64,
     calibration: bool,
+    mode: RenderMode,
 }
 
 pub fn run(
@@ -72,6 +89,7 @@ pub fn run(
     output: &Path,
     scenario: Option<Scenario>,
     seed: u64,
+    mode: RenderMode,
 ) -> Result<()> {
     launch(Plan {
         data: data.to_path_buf(),
@@ -83,6 +101,7 @@ pub fn run(
         ),
         seed,
         calibration: false,
+        mode,
     })
 }
 
@@ -95,6 +114,7 @@ pub fn calibrate(data: &Path, cache: &Path, output: &Path) -> Result<()> {
         scenarios: vec![Scenario::B],
         seed: 1,
         calibration: true,
+        mode: RenderMode::S5,
     })
 }
 
@@ -154,6 +174,7 @@ impl Campaign {
         let adapter = state.adapter.get_info();
         let manifest = Manifest {
             schema_version: 1,
+            render_mode: plan.mode.name(),
             pid: std::process::id(),
             os: std::env::consts::OS,
             arch: std::env::consts::ARCH,
@@ -273,6 +294,7 @@ struct Pass {
     edit_step: u8,
     edit_results: [Option<u64>; 3],
     selected_before: Option<u64>,
+    first_edit_submission: Option<Instant>,
     bounds_missed: bool,
     finalized: bool,
     resident: Resident,
@@ -322,7 +344,8 @@ impl Pass {
             .camera
             .reset(&profile.camera_at(0).camera(viewport)?)?;
         globe.configure_object_detail(LodBudget::new(MOVING_VERTICES, STATIONARY_VERTICES)?);
-        let widget = GlobeWidget::new(state.clone(), globe)?;
+        let mut widget = GlobeWidget::new(state.clone(), globe)?;
+        widget.configure_render_mode(plan.mode)?;
         let mut pass = Self {
             widget,
             profile,
@@ -340,6 +363,7 @@ impl Pass {
             edit_step: 0,
             edit_results: [None; 3],
             selected_before: None,
+            first_edit_submission: None,
             bounds_missed: false,
             finalized: false,
             resident,
@@ -417,20 +441,18 @@ impl Pass {
         let active = self.phase == Phase::Navigation;
         self.widget.globe.set_navigation_active(active);
         let elapsed_ms = self.phase_start.elapsed().as_millis() as u32;
-        if active {
+        let input = if active {
+            let (pose_time_ms, input) = navigation_sample(&self.profile, self.input, elapsed_ms);
             self.widget.globe.camera.reset(
                 &self
                     .profile
-                    .camera_at(elapsed_ms)
+                    .camera_at(pose_time_ms)
                     .camera(physical_viewport()?)?,
             )?;
-        }
-        let input = self
-            .profile
-            .interactions()
-            .get(self.input)
-            .copied()
-            .filter(|input| active && elapsed_ms >= input.at_ms);
+            input
+        } else {
+            None
+        };
         let mut pointer =
             input.map(|input| (input.pixel.map(f64::from), input.action == Action::Click));
         if self.phase == Phase::Editing && self.edit_step < 3 {
@@ -454,6 +476,9 @@ impl Pass {
                     action: input.action,
                     expected: input.expected_id,
                     picked,
+                    picked_revision: picked
+                        .and_then(|id| self.widget.globe.scene.object(ObjectId(id)))
+                        .map(mercatia_core::scene::Object::revision),
                 },
             )?;
             let slot = usize::from(input.action == Action::Click);
@@ -473,14 +498,23 @@ impl Pass {
                 counts.visible_zones, counts.visible_quads
             ));
         }
-        let full_detail =
-            self.widget.globe.objects_current() && rendered.pending_object_batches == 0;
+        let full_detail = rendered.full_detail;
+        let witness = ObjectId(self.profile.edit().id);
+        let edited_representation = self.phase == Phase::Editing
+            && self.edit_step >= 2
+            && full_detail
+            && (self.widget.renderer().overlay_contributes_object(witness)
+                || self.widget.renderer().contains_object(witness));
+        if edited_representation && self.first_edit_submission.is_none() {
+            self.first_edit_submission = Some(Instant::now());
+        }
         let visual_inputs = self.visible_inputs.map(|input| {
             input
                 .filter(|(_, id)| self.widget.renderer().contains_object(*id))
                 .map(|(input, _)| input)
         });
         self.draw_feedback(ui, visual_inputs);
+        let timing = self.widget.globe.object_preparation_timing();
         self.record(Event::Frame {
             frame,
             ui_started_ns: Some(events::nanos(ui_started.duration_since(self.epoch))),
@@ -488,11 +522,30 @@ impl Pass {
             counts,
             pending_object_batches: rendered.pending_object_batches,
             upload_bytes: rendered.object_upload_bytes,
+            preparation: Some(PreparationSample {
+                submitted: timing.submitted,
+                completed: timing.completed,
+                discarded: timing.discarded,
+                worker_ns: events::nanos(timing.worker_time),
+            }),
+            overlay: self
+                .widget
+                .renderer()
+                .overlay_report()
+                .map(|overlay| OverlaySample {
+                    completed: overlay.completed,
+                    discarded: overlay.discarded,
+                    worker_ns: overlay.worker_ns,
+                    raster_submissions: overlay.raster_submissions,
+                    contributing_sectors: overlay.contributing_sectors,
+                    contributing_objects: overlay.contributing_objects,
+                }),
             tracked_cpu_bytes: self.widget.globe.tracked_render_bytes()
                 + counts.source_vertices * 24,
             tracked_gpu_bytes: self.widget.renderer().allocated_bytes(),
             resident_cpu_bytes: self.resident.bytes(),
             full_detail,
+            edited_representation,
             detail_budget_limited: self.widget.globe.prepared_scene().budget_limited(),
             visual_inputs,
         })?;
@@ -520,7 +573,10 @@ impl Pass {
         }
         Ok(self.phase == Phase::Editing
             && self.edit_step == 3
-            && (full_detail || self.phase_start.elapsed() >= STATIONARY))
+            && (self
+                .first_edit_submission
+                .is_some_and(|first| first.elapsed() >= Duration::from_millis(300))
+                || self.phase_start.elapsed() >= STATIONARY))
     }
 
     fn draw_feedback(&self, ui: &egui::Ui, visible: [Option<usize>; 2]) {
@@ -589,6 +645,7 @@ impl Pass {
     }
 
     fn finish(&mut self) -> Result<()> {
+        self.record_clock(true)?;
         let incidents = std::mem::take(&mut self.incidents);
         self.record(Event::End {
             valid_protocol: incidents.is_empty(),
@@ -638,5 +695,68 @@ impl Drop for Pass {
             self.invalidate("Pass interrupted before completion");
             let _ = self.finish();
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mercatia_core::{draping::Surface, geodesy::Geodetic, picking::PickIndex};
+
+    struct AnalyticTerrain;
+
+    impl Surface for AnalyticTerrain {
+        fn height(&self, point: Geodetic) -> mercatia_core::error::Result<f64> {
+            Ok(crate::generate::elevation(
+                point.longitude(),
+                point.latitude(),
+            ))
+        }
+
+        fn height_bounds(&self) -> (f64, f64) {
+            (-500.0, 4_700.0)
+        }
+
+        fn slope_bound(&self) -> Option<f64> {
+            Some(0.1)
+        }
+    }
+
+    #[test]
+    fn late_corridor_input_uses_its_scheduled_camera_pose() {
+        let profile = Profile::new(Scenario::C, 1);
+        let input = profile.interactions()[48];
+        assert_eq!(input.at_ms, 32_250);
+
+        let elapsed_ms = input.at_ms + 4;
+        let (pose_time_ms, due) = navigation_sample(&profile, 48, elapsed_ms);
+        assert_eq!(due.unwrap().expected_id, input.expected_id);
+        assert_eq!(pose_time_ms, input.at_ms);
+
+        let scene = profile.scene().unwrap();
+        let mut picker = PickIndex::default();
+        picker.synchronize(&scene).unwrap();
+        let hit_at = |time| {
+            let camera = profile
+                .camera_at(time)
+                .camera(physical_viewport().unwrap())
+                .unwrap();
+            picker
+                .pick(
+                    &scene,
+                    camera.generation(),
+                    camera.ray(input.pixel.map(f64::from)).unwrap(),
+                    &AnalyticTerrain,
+                    0.1,
+                )
+                .unwrap()
+                .object
+        };
+        assert_eq!(hit_at(elapsed_ms), Some(ObjectId(774)));
+        assert_eq!(hit_at(pose_time_ms), Some(ObjectId(input.expected_id)));
+
+        let (pose_time_ms, due) = navigation_sample(&profile, 49, elapsed_ms);
+        assert!(due.is_none());
+        assert_eq!(pose_time_ms, elapsed_ms);
     }
 }

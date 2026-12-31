@@ -32,6 +32,24 @@ pub struct Observation {
 }
 
 #[derive(Debug, Deserialize, Serialize)]
+pub struct PreparationSample {
+    pub submitted: u64,
+    pub completed: u64,
+    pub discarded: u64,
+    pub worker_ns: u64,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+pub struct OverlaySample {
+    pub completed: u64,
+    pub discarded: u64,
+    pub worker_ns: u64,
+    pub raster_submissions: u64,
+    pub contributing_sectors: usize,
+    pub contributing_objects: usize,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
 #[serde(tag = "event", rename_all = "snake_case")]
 pub enum Event {
     Phase,
@@ -51,10 +69,16 @@ pub enum Event {
         counts: Counts,
         pending_object_batches: usize,
         upload_bytes: u64,
+        #[serde(default)]
+        preparation: Option<PreparationSample>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        overlay: Option<OverlaySample>,
         tracked_cpu_bytes: u64,
         tracked_gpu_bytes: u64,
         resident_cpu_bytes: Option<u64>,
         full_detail: bool,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        edited_representation: bool,
         detail_budget_limited: bool,
         #[serde(default)]
         visual_inputs: [Option<usize>; 2],
@@ -65,6 +89,8 @@ pub enum Event {
         action: Action,
         expected: u64,
         picked: Option<u64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        picked_revision: Option<u64>,
     },
     VisualCandidate {
         input: usize,

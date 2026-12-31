@@ -1,0 +1,1386 @@
+﻿{
+  "application_only": false,
+  "executable_sha256": "436F947405BF19B9106FED5DF696D315E660A100B260D907D314DA60A5E6CCCF",
+  "reference": {
+    "seed": 1,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "driver": "NVIDIA 610.88",
+    "backend": "Vulkan",
+    "physical_viewport": [
+      1920,
+      1080
+    ],
+    "optimized": true,
+    "recipes": {
+      "B": "bcc8ae04dd8367f8a0c4eda0c3cb170a254ebdfe257e7fae1934319029f4a317",
+      "A": "0caa7f513a12212dbfbe93938b55fabbe35dddb5e4969744217b9772395758d4",
+      "C": "257aecb2bf70a0df07c50c96c46b1aa6f3ab1da95f6f6fd095831db4713bd785"
+    }
+  },
+  "modes": {
+    "s5": {
+      "available": true,
+      "profiles": {
+        "B": {
+          "criteria": {
+            "identity": "Passed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Failed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 164.96666666666667,
+              "presented_interval_p95_ns": 6079100,
+              "observed_dropped_frames": 22181,
+              "hover_latency_p95_ns": null,
+              "click_latency_p95_ns": null,
+              "hover_within_100_ms": 18,
+              "click_within_100_ms": 9,
+              "detail_submission_ns": null,
+              "detail_display_ns": null,
+              "edit_display_ns": 1237299400,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 410107904,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 40873744,
+                "tracked_gpu_bytes": 50983280,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 31185,
+                "navigation_observed_ns": 60002146100,
+                "object_upload_bytes": 41959216,
+                "max_submitted_geometry_objects": 66,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 164.96666666666667,
+              "presented_interval_p95_ns": 6079200,
+              "observed_dropped_frames": 21876,
+              "hover_latency_p95_ns": null,
+              "click_latency_p95_ns": null,
+              "hover_within_100_ms": 17,
+              "click_within_100_ms": 9,
+              "detail_submission_ns": 348329500,
+              "detail_display_ns": 359560350,
+              "edit_display_ns": 36559750,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 412303360,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 40873744,
+                "tracked_gpu_bytes": 50943328,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 30814,
+                "navigation_observed_ns": 60001398700,
+                "object_upload_bytes": 40034768,
+                "max_submitted_geometry_objects": 66,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 164.96666666666667,
+              "presented_interval_p95_ns": 6079400,
+              "observed_dropped_frames": 21569,
+              "hover_latency_p95_ns": null,
+              "click_latency_p95_ns": null,
+              "hover_within_100_ms": 19,
+              "click_within_100_ms": 9,
+              "detail_submission_ns": null,
+              "detail_display_ns": null,
+              "edit_display_ns": null,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 415203328,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 40873744,
+                "tracked_gpu_bytes": 50943328,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 30640,
+                "navigation_observed_ns": 60002453800,
+                "object_upload_bytes": 35696800,
+                "max_submitted_geometry_objects": 66,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            }
+          ]
+        },
+        "A": {
+          "criteria": {
+            "identity": "Passed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Failed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 164.96666666666667,
+              "presented_interval_p95_ns": 6074200,
+              "observed_dropped_frames": 9759,
+              "hover_latency_p95_ns": 20953000,
+              "click_latency_p95_ns": 17753900,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 658324400,
+              "detail_display_ns": 670847100,
+              "edit_display_ns": 1007994500,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 427790336,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43655464,
+                "tracked_gpu_bytes": 59018816,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 18921,
+                "navigation_observed_ns": 60000776100,
+                "object_upload_bytes": 606788008,
+                "max_submitted_geometry_objects": 6970,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 164.93333333333334,
+              "presented_interval_p95_ns": 6076800,
+              "observed_dropped_frames": 9522,
+              "hover_latency_p95_ns": 21128600,
+              "click_latency_p95_ns": 20246400,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 669063700,
+              "detail_display_ns": 678012050,
+              "edit_display_ns": 1076449150,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 427790336,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43655464,
+                "tracked_gpu_bytes": 59018816,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 18687,
+                "navigation_observed_ns": 60001249100,
+                "object_upload_bytes": 641862832,
+                "max_submitted_geometry_objects": 6970,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 164.4,
+              "presented_interval_p95_ns": 6252600,
+              "observed_dropped_frames": 5884,
+              "hover_latency_p95_ns": 22410300,
+              "click_latency_p95_ns": 22623500,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 1495936600,
+              "detail_display_ns": 1504571800,
+              "edit_display_ns": 1546746000,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 427421696,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43655464,
+                "tracked_gpu_bytes": 59018816,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 15130,
+                "navigation_observed_ns": 60001530800,
+                "object_upload_bytes": 437029904,
+                "max_submitted_geometry_objects": 6970,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            }
+          ]
+        },
+        "C": {
+          "criteria": {
+            "identity": "Failed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Failed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 164.43333333333334,
+              "presented_interval_p95_ns": 7471800,
+              "observed_dropped_frames": 5969,
+              "hover_latency_p95_ns": null,
+              "click_latency_p95_ns": null,
+              "hover_within_100_ms": 32,
+              "click_within_100_ms": 14,
+              "detail_submission_ns": 3516860000,
+              "detail_display_ns": 3531901050,
+              "edit_display_ns": 2880676050,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 427933696,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43905584,
+                "tracked_gpu_bytes": 61135952,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 15304,
+                "navigation_observed_ns": 60003074500,
+                "object_upload_bytes": 139291312,
+                "max_submitted_geometry_objects": 44,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                88,
+                90
+              ],
+              "presented_fps": 163.75,
+              "presented_interval_p95_ns": 6851300,
+              "observed_dropped_frames": 6020,
+              "hover_latency_p95_ns": null,
+              "click_latency_p95_ns": null,
+              "hover_within_100_ms": 30,
+              "click_within_100_ms": 14,
+              "detail_submission_ns": 3195534600,
+              "detail_display_ns": 3206811050,
+              "edit_display_ns": 2780976350,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 428933120,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43905584,
+                "tracked_gpu_bytes": 61135952,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 15272,
+                "navigation_observed_ns": 59999929100,
+                "object_upload_bytes": 135569072,
+                "max_submitted_geometry_objects": 44,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                89,
+                90
+              ],
+              "presented_fps": 163.41666666666666,
+              "presented_interval_p95_ns": 6114600,
+              "observed_dropped_frames": 6059,
+              "hover_latency_p95_ns": null,
+              "click_latency_p95_ns": null,
+              "hover_within_100_ms": 27,
+              "click_within_100_ms": 14,
+              "detail_submission_ns": 3590497900,
+              "detail_display_ns": 3602570600,
+              "edit_display_ns": 2921272600,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 429408256,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43905584,
+                "tracked_gpu_bytes": 61135952,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 15325,
+                "navigation_observed_ns": 59999812400,
+                "object_upload_bytes": 142913728,
+                "max_submitted_geometry_objects": 44,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    "geometry": {
+      "available": true,
+      "profiles": {
+        "B": {
+          "criteria": {
+            "identity": "Passed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Passed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 130.65,
+              "presented_interval_p95_ns": 12130200,
+              "observed_dropped_frames": 2670,
+              "hover_latency_p95_ns": 20042150,
+              "click_latency_p95_ns": 23311650,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 413957200,
+              "detail_display_ns": 425557450,
+              "edit_display_ns": 37111150,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 521089024,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 40955528,
+                "tracked_gpu_bytes": 51234736,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 9791,
+                "navigation_observed_ns": 60001768500,
+                "object_upload_bytes": 168800968,
+                "max_submitted_geometry_objects": 7195,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 126.8,
+              "presented_interval_p95_ns": 12133300,
+              "observed_dropped_frames": 2563,
+              "hover_latency_p95_ns": 23115200,
+              "click_latency_p95_ns": 22922400,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 395922900,
+              "detail_display_ns": 407770550,
+              "edit_display_ns": 42482550,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 532094976,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 40955528,
+                "tracked_gpu_bytes": 51234624,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 9507,
+                "navigation_observed_ns": 60000136500,
+                "object_upload_bytes": 164415344,
+                "max_submitted_geometry_objects": 7195,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 127.26666666666667,
+              "presented_interval_p95_ns": 12130000,
+              "observed_dropped_frames": 2577,
+              "hover_latency_p95_ns": 23970450,
+              "click_latency_p95_ns": 23851550,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 403431400,
+              "detail_display_ns": 413773050,
+              "edit_display_ns": 38041850,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 538566656,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 40955528,
+                "tracked_gpu_bytes": 51234736,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 9483,
+                "navigation_observed_ns": 60001062500,
+                "object_upload_bytes": 162903936,
+                "max_submitted_geometry_objects": 7195,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            }
+          ]
+        },
+        "A": {
+          "criteria": {
+            "identity": "Passed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Passed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 163.38333333333333,
+              "presented_interval_p95_ns": 8319800,
+              "observed_dropped_frames": 3150,
+              "hover_latency_p95_ns": 22291650,
+              "click_latency_p95_ns": 22765350,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 430694500,
+              "detail_display_ns": 440521250,
+              "edit_display_ns": 443494550,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 518828032,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43658280,
+                "tracked_gpu_bytes": 59018816,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 12438,
+                "navigation_observed_ns": 60002455500,
+                "object_upload_bytes": 6114288336,
+                "max_submitted_geometry_objects": 7321,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 162.55,
+              "presented_interval_p95_ns": 8343600,
+              "observed_dropped_frames": 3132,
+              "hover_latency_p95_ns": 22580050,
+              "click_latency_p95_ns": 23044450,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 419768100,
+              "detail_display_ns": 428911250,
+              "edit_display_ns": 464092350,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 503832576,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43658280,
+                "tracked_gpu_bytes": 59018816,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 12344,
+                "navigation_observed_ns": 60004489500,
+                "object_upload_bytes": 6082161480,
+                "max_submitted_geometry_objects": 7321,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 163.5,
+              "presented_interval_p95_ns": 9387600,
+              "observed_dropped_frames": 3081,
+              "hover_latency_p95_ns": 22597300,
+              "click_latency_p95_ns": 22396000,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 433380200,
+              "detail_display_ns": 443818050,
+              "edit_display_ns": 474856450,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 507564032,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43658280,
+                "tracked_gpu_bytes": 59018816,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 12348,
+                "navigation_observed_ns": 60001124100,
+                "object_upload_bytes": 6063174824,
+                "max_submitted_geometry_objects": 7321,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            }
+          ]
+        },
+        "C": {
+          "criteria": {
+            "identity": "Failed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Failed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                89,
+                90
+              ],
+              "presented_fps": 163.9,
+              "presented_interval_p95_ns": 6090600,
+              "observed_dropped_frames": 4737,
+              "hover_latency_p95_ns": 22245300,
+              "click_latency_p95_ns": null,
+              "hover_within_100_ms": 57,
+              "click_within_100_ms": 28,
+              "detail_submission_ns": 2224154200,
+              "detail_display_ns": 2237468800,
+              "edit_display_ns": 1513398600,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 504733696,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43905584,
+                "tracked_gpu_bytes": 61135952,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 14030,
+                "navigation_observed_ns": 60000694800,
+                "object_upload_bytes": 2378152728,
+                "max_submitted_geometry_objects": 879,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                89,
+                90
+              ],
+              "presented_fps": 162.85,
+              "presented_interval_p95_ns": 6137900,
+              "observed_dropped_frames": 4808,
+              "hover_latency_p95_ns": 23268300,
+              "click_latency_p95_ns": null,
+              "hover_within_100_ms": 57,
+              "click_within_100_ms": 28,
+              "detail_submission_ns": 2370529700,
+              "detail_display_ns": 2379384550,
+              "edit_display_ns": 1597024950,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 505241600,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43905584,
+                "tracked_gpu_bytes": 61135952,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 14059,
+                "navigation_observed_ns": 60003256000,
+                "object_upload_bytes": 2347022920,
+                "max_submitted_geometry_objects": 879,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                89,
+                90
+              ],
+              "presented_fps": 164.0,
+              "presented_interval_p95_ns": 6091000,
+              "observed_dropped_frames": 4756,
+              "hover_latency_p95_ns": 22554850,
+              "click_latency_p95_ns": null,
+              "hover_within_100_ms": 57,
+              "click_within_100_ms": 28,
+              "detail_submission_ns": 2389430000,
+              "detail_display_ns": 2401147000,
+              "edit_display_ns": 1556797300,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 503906304,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 43905584,
+                "tracked_gpu_bytes": 61135952,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 14053,
+                "navigation_observed_ns": 60001362000,
+                "object_upload_bytes": 2349800984,
+                "max_submitted_geometry_objects": 879,
+                "max_texture_contributing_objects": null,
+                "max_texture_contributing_sectors": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    "textures": {
+      "available": true,
+      "profiles": {
+        "B": {
+          "criteria": {
+            "identity": "Passed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Passed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 162.51666666666668,
+              "presented_interval_p95_ns": 6124900,
+              "observed_dropped_frames": 14741,
+              "hover_latency_p95_ns": 20215300,
+              "click_latency_p95_ns": 22275800,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 2659400,
+              "detail_display_ns": 15012700,
+              "edit_display_ns": 176511700,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 397447168,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28547664,
+                "tracked_gpu_bytes": 213050272,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 23661,
+                "navigation_observed_ns": 60000113900,
+                "object_upload_bytes": 1938017676,
+                "max_submitted_geometry_objects": 0,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 84
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 162.86666666666667,
+              "presented_interval_p95_ns": 6113700,
+              "observed_dropped_frames": 15510,
+              "hover_latency_p95_ns": 20309150,
+              "click_latency_p95_ns": 22337550,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 2572200,
+              "detail_display_ns": 15474850,
+              "edit_display_ns": 215187050,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 399691776,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28547664,
+                "tracked_gpu_bytes": 213050272,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 24509,
+                "navigation_observed_ns": 59999736900,
+                "object_upload_bytes": 1874826240,
+                "max_submitted_geometry_objects": 0,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 84
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 163.01666666666668,
+              "presented_interval_p95_ns": 6112500,
+              "observed_dropped_frames": 13232,
+              "hover_latency_p95_ns": 21921150,
+              "click_latency_p95_ns": 23199550,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 2589800,
+              "detail_display_ns": 17572650,
+              "edit_display_ns": 173287150,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 401428480,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28547664,
+                "tracked_gpu_bytes": 213050272,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 22224,
+                "navigation_observed_ns": 59999524300,
+                "object_upload_bytes": 1971649596,
+                "max_submitted_geometry_objects": 0,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 84
+              }
+            }
+          ]
+        },
+        "A": {
+          "criteria": {
+            "identity": "Passed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Passed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 163.45,
+              "presented_interval_p95_ns": 6094000,
+              "observed_dropped_frames": 7457,
+              "hover_latency_p95_ns": 23142250,
+              "click_latency_p95_ns": 24011550,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 3697000,
+              "detail_display_ns": 14498050,
+              "edit_display_ns": 550893050,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 396591104,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28199184,
+                "tracked_gpu_bytes": 117440672,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 16736,
+                "navigation_observed_ns": 60003951500,
+                "object_upload_bytes": 0,
+                "max_submitted_geometry_objects": 0,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 17
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 162.43333333333334,
+              "presented_interval_p95_ns": 6096000,
+              "observed_dropped_frames": 5854,
+              "hover_latency_p95_ns": 23860500,
+              "click_latency_p95_ns": 23828800,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 2901600,
+              "detail_display_ns": 16462150,
+              "edit_display_ns": 531293350,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 395620352,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28199184,
+                "tracked_gpu_bytes": 117440672,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 14990,
+                "navigation_observed_ns": 59999672400,
+                "object_upload_bytes": 0,
+                "max_submitted_geometry_objects": 0,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 17
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 163.56666666666666,
+              "presented_interval_p95_ns": 6094400,
+              "observed_dropped_frames": 7428,
+              "hover_latency_p95_ns": 23619750,
+              "click_latency_p95_ns": 21426650,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 2921800,
+              "detail_display_ns": 18722700,
+              "edit_display_ns": 500167600,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 395169792,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28199184,
+                "tracked_gpu_bytes": 117440672,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 16600,
+                "navigation_observed_ns": 60001003900,
+                "object_upload_bytes": 0,
+                "max_submitted_geometry_objects": 0,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 17
+              }
+            }
+          ]
+        },
+        "C": {
+          "criteria": {
+            "identity": "Failed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Passed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 164.01666666666668,
+              "presented_interval_p95_ns": 6091100,
+              "observed_dropped_frames": 9369,
+              "hover_latency_p95_ns": 21131600,
+              "click_latency_p95_ns": 22230300,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 2636800,
+              "detail_display_ns": 16722350,
+              "edit_display_ns": 137589750,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 405180416,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28512816,
+                "tracked_gpu_bytes": 211157984,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 18434,
+                "navigation_observed_ns": 59999682100,
+                "object_upload_bytes": 104624940,
+                "max_submitted_geometry_objects": 0,
+                "max_texture_contributing_objects": 46353,
+                "max_texture_contributing_sectors": 55
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                89,
+                90
+              ],
+              "presented_fps": 164.83333333333334,
+              "presented_interval_p95_ns": 6079600,
+              "observed_dropped_frames": 9821,
+              "hover_latency_p95_ns": 22303550,
+              "click_latency_p95_ns": 21598750,
+              "hover_within_100_ms": 59,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 2637600,
+              "detail_display_ns": 16811500,
+              "edit_display_ns": 136377900,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 402980864,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28512816,
+                "tracked_gpu_bytes": 211157984,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 18915,
+                "navigation_observed_ns": 60002317900,
+                "object_upload_bytes": 104640564,
+                "max_submitted_geometry_objects": 0,
+                "max_texture_contributing_objects": 46353,
+                "max_texture_contributing_sectors": 55
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 164.8,
+              "presented_interval_p95_ns": 6079300,
+              "observed_dropped_frames": 9730,
+              "hover_latency_p95_ns": 20526600,
+              "click_latency_p95_ns": 22129700,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 2624700,
+              "detail_display_ns": 20177500,
+              "edit_display_ns": 134855400,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 401543168,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28512816,
+                "tracked_gpu_bytes": 211157984,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 18844,
+                "navigation_observed_ns": 60001707500,
+                "object_upload_bytes": 109777836,
+                "max_submitted_geometry_objects": 0,
+                "max_texture_contributing_objects": 46353,
+                "max_texture_contributing_sectors": 55
+              }
+            }
+          ]
+        }
+      }
+    },
+    "hybrid": {
+      "available": true,
+      "profiles": {
+        "B": {
+          "criteria": {
+            "identity": "Passed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Passed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 163.28333333333333,
+              "presented_interval_p95_ns": 6104200,
+              "observed_dropped_frames": 15403,
+              "hover_latency_p95_ns": 21389400,
+              "click_latency_p95_ns": 21273100,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 6247000,
+              "detail_display_ns": 22903300,
+              "edit_display_ns": 171656300,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 405020672,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28648008,
+                "tracked_gpu_bytes": 212963248,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 24396,
+                "navigation_observed_ns": 59999975500,
+                "object_upload_bytes": 1949691156,
+                "max_submitted_geometry_objects": 2,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 84
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 164.3,
+              "presented_interval_p95_ns": 6084400,
+              "observed_dropped_frames": 15405,
+              "hover_latency_p95_ns": 22014100,
+              "click_latency_p95_ns": 21195700,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 5409100,
+              "detail_display_ns": 19566750,
+              "edit_display_ns": 175101150,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 402116608,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28648008,
+                "tracked_gpu_bytes": 213022232,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 24456,
+                "navigation_observed_ns": 59999868900,
+                "object_upload_bytes": 2007167080,
+                "max_submitted_geometry_objects": 2,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 84
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 163.43333333333334,
+              "presented_interval_p95_ns": 6099900,
+              "observed_dropped_frames": 15169,
+              "hover_latency_p95_ns": 22198750,
+              "click_latency_p95_ns": 21120350,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 7003400,
+              "detail_display_ns": 24454750,
+              "edit_display_ns": 186837050,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 404094976,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28648008,
+                "tracked_gpu_bytes": 212963248,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 24234,
+                "navigation_observed_ns": 60001117100,
+                "object_upload_bytes": 2017770180,
+                "max_submitted_geometry_objects": 2,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 84
+              }
+            }
+          ]
+        },
+        "A": {
+          "criteria": {
+            "identity": "Passed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Passed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 163.58333333333334,
+              "presented_interval_p95_ns": 6102700,
+              "observed_dropped_frames": 7222,
+              "hover_latency_p95_ns": 23790750,
+              "click_latency_p95_ns": 24016350,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 7097700,
+              "detail_display_ns": 21622850,
+              "edit_display_ns": 469687950,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 398942208,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28220320,
+                "tracked_gpu_bytes": 117459936,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 16468,
+                "navigation_observed_ns": 60002932200,
+                "object_upload_bytes": 92960,
+                "max_submitted_geometry_objects": 2,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 17
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 160.6,
+              "presented_interval_p95_ns": 8723300,
+              "observed_dropped_frames": 5964,
+              "hover_latency_p95_ns": 23285450,
+              "click_latency_p95_ns": 23601150,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 7333300,
+              "detail_display_ns": 22222850,
+              "edit_display_ns": 670738250,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 399425536,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28220320,
+                "tracked_gpu_bytes": 117459936,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 15156,
+                "navigation_observed_ns": 60001509000,
+                "object_upload_bytes": 92960,
+                "max_submitted_geometry_objects": 2,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 17
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 155.16666666666666,
+              "presented_interval_p95_ns": 12311800,
+              "observed_dropped_frames": 6735,
+              "hover_latency_p95_ns": 23938000,
+              "click_latency_p95_ns": 23085700,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 6440700,
+              "detail_display_ns": 20330450,
+              "edit_display_ns": 644439050,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 398913536,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28220320,
+                "tracked_gpu_bytes": 117459936,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 15453,
+                "navigation_observed_ns": 60001837400,
+                "object_upload_bytes": 92960,
+                "max_submitted_geometry_objects": 2,
+                "max_texture_contributing_objects": 55000,
+                "max_texture_contributing_sectors": 17
+              }
+            }
+          ]
+        },
+        "C": {
+          "criteria": {
+            "identity": "Failed",
+            "presented_cadence": "Passed",
+            "visible_reactivity": "Passed",
+            "phase_evidence": "Passed"
+          },
+          "passes": [
+            {
+              "repetition": 1,
+              "valid_protocol": true,
+              "pointing": [
+                89,
+                90
+              ],
+              "presented_fps": 162.08333333333334,
+              "presented_interval_p95_ns": 7382000,
+              "observed_dropped_frames": 7690,
+              "hover_latency_p95_ns": 22852450,
+              "click_latency_p95_ns": 22974550,
+              "hover_within_100_ms": 59,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 6229500,
+              "detail_display_ns": 23258050,
+              "edit_display_ns": 174661750,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 402022400,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28589392,
+                "tracked_gpu_bytes": 211225536,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 16711,
+                "navigation_observed_ns": 60001541000,
+                "object_upload_bytes": 105567556,
+                "max_submitted_geometry_objects": 2,
+                "max_texture_contributing_objects": 46353,
+                "max_texture_contributing_sectors": 55
+              }
+            },
+            {
+              "repetition": 2,
+              "valid_protocol": true,
+              "pointing": [
+                90,
+                90
+              ],
+              "presented_fps": 163.93333333333334,
+              "presented_interval_p95_ns": 6089100,
+              "observed_dropped_frames": 8057,
+              "hover_latency_p95_ns": 22678800,
+              "click_latency_p95_ns": 21209200,
+              "hover_within_100_ms": 60,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 6716100,
+              "detail_display_ns": 19586250,
+              "edit_display_ns": 162241750,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 407777280,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28589392,
+                "tracked_gpu_bytes": 211225536,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 17176,
+                "navigation_observed_ns": 59999834700,
+                "object_upload_bytes": 110705180,
+                "max_submitted_geometry_objects": 2,
+                "max_texture_contributing_objects": 46353,
+                "max_texture_contributing_sectors": 55
+              }
+            },
+            {
+              "repetition": 3,
+              "valid_protocol": true,
+              "pointing": [
+                89,
+                90
+              ],
+              "presented_fps": 164.66666666666666,
+              "presented_interval_p95_ns": 6089400,
+              "observed_dropped_frames": 8542,
+              "hover_latency_p95_ns": 22528650,
+              "click_latency_p95_ns": 21948250,
+              "hover_within_100_ms": 59,
+              "click_within_100_ms": 30,
+              "detail_submission_ns": 5698600,
+              "detail_display_ns": 18560100,
+              "edit_display_ns": 174787400,
+              "navigation_memory_peak": {
+                "resident_cpu_bytes": 405909504,
+                "resident_gpu_bytes": null,
+                "tracked_cpu_bytes": 28589392,
+                "tracked_gpu_bytes": 211225536,
+                "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+              },
+              "incidents": [],
+              "diagnostic": {
+                "navigation_submissions": 17683,
+                "navigation_observed_ns": 60002684800,
+                "object_upload_bytes": 110704828,
+                "max_submitted_geometry_objects": 2,
+                "max_texture_contributing_objects": 46353,
+                "max_texture_contributing_sectors": 55
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

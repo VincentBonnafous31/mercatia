@@ -1,0 +1,91 @@
+﻿{
+    "applications":  [
+                         {
+                             "label":  "integrated-geometry-cold",
+                             "pid":  30736,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  137
+                         },
+                         {
+                             "label":  "integrated-geometry-warm",
+                             "pid":  31012,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  201
+                         },
+                         {
+                             "label":  "standalone-geometry-cold",
+                             "pid":  25604,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  132
+                         },
+                         {
+                             "label":  "standalone-geometry-warm",
+                             "pid":  31800,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  219
+                         },
+                         {
+                             "label":  "integrated-textures-cold",
+                             "pid":  13540,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  164
+                         },
+                         {
+                             "label":  "integrated-textures-warm",
+                             "pid":  13732,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  259
+                         },
+                         {
+                             "label":  "standalone-textures-cold",
+                             "pid":  23952,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  166
+                         },
+                         {
+                             "label":  "standalone-textures-warm",
+                             "pid":  6448,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  261
+                         },
+                         {
+                             "label":  "integrated-hybrid-cold",
+                             "pid":  30180,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  183
+                         },
+                         {
+                             "label":  "integrated-hybrid-warm",
+                             "pid":  19152,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  277
+                         },
+                         {
+                             "label":  "standalone-hybrid-cold",
+                             "pid":  26924,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  182
+                         },
+                         {
+                             "label":  "standalone-hybrid-warm",
+                             "pid":  10720,
+                             "completed":  true,
+                             "exit_code":  0,
+                             "cache_files":  262
+                         }
+                     ],
+    "data_files":  3607,
+    "data_changes":  0,
+    "passed":  true
+}

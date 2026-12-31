@@ -9,6 +9,52 @@ use mercatia_core::{
 use std::collections::HashMap;
 use wgpu::util::DeviceExt;
 
+/// Object representation selected for a globe renderer.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub enum RenderMode {
+    #[default]
+    S5,
+    Geometry,
+    Textures,
+    Hybrid,
+}
+
+impl RenderMode {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::S5 => "s5",
+            Self::Geometry => "geometry",
+            Self::Textures => "textures",
+            Self::Hybrid => "hybrid",
+        }
+    }
+}
+
+impl std::str::FromStr for RenderMode {
+    type Err = Error;
+
+    fn from_str(mode: &str) -> Result<Self> {
+        match mode {
+            "s5" => Ok(Self::S5),
+            "geometry" => Ok(Self::Geometry),
+            "textures" => Ok(Self::Textures),
+            "hybrid" => Ok(Self::Hybrid),
+            _ => Err(Error::InvalidData(format!("unknown render mode {mode}"))),
+        }
+    }
+}
+
+/// Cumulative observations of geographic texture preparation and uploads.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct OverlayReport {
+    pub completed: u64,
+    pub discarded: u64,
+    pub worker_ns: u64,
+    pub raster_submissions: u64,
+    pub contributing_sectors: usize,
+    pub contributing_objects: usize,
+}
+
 pub const OUTPUT_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8Unorm;
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
@@ -26,10 +72,15 @@ struct GpuTile {
     uniform: wgpu::Buffer,
     bind: wgpu::BindGroup,
     count: u32,
+    surface_count: u32,
+    imagery_bounds: [f64; 4],
     bytes: u64,
 }
 pub struct Renderer {
     objects: crate::objects::Objects,
+    overlays: Option<crate::overlays::Overlays>,
+    mode: RenderMode,
+    highlight_scene_revision: Option<u64>,
     device: wgpu::Device,
     queue: wgpu::Queue,
     pipeline: wgpu::RenderPipeline,
@@ -44,6 +95,164 @@ pub struct Renderer {
     allocated: u64,
 }
 impl Renderer {
+    /// Choose the representation before submitting the first globe frame.
+    pub fn configure_render_mode(
+        &mut self,
+        globe: &mut mercatia_core::globe::Globe,
+        mode: RenderMode,
+    ) -> Result<()> {
+        if self.mode == mode {
+            return Ok(());
+        }
+        if !self.tiles.is_empty() || self.objects.bytes() != 0 {
+            return Err(Error::InvalidData(
+                "choose render mode before uploading globe resources".into(),
+            ));
+        }
+        self.overlays = if matches!(mode, RenderMode::Textures | RenderMode::Hybrid) {
+            let shader = self
+                .device
+                .create_shader_module(wgpu::ShaderModuleDescriptor {
+                    label: Some("Mercatia terrain composition shader"),
+                    source: wgpu::ShaderSource::Wgsl(include_str!("terrain.wgsl").into()),
+                });
+            Some(crate::overlays::Overlays::new(
+                &self.device,
+                &self.layout,
+                &shader,
+            )?)
+        } else {
+            None
+        };
+        globe.set_projected_object_detail(mode == RenderMode::Geometry);
+        globe.set_local_terrain_refinement(matches!(
+            mode,
+            RenderMode::Textures | RenderMode::Hybrid
+        ));
+        self.mode = mode;
+        Ok(())
+    }
+
+    /// Submit the same globe entry point for all object modes.
+    /// The upload limit is a combined per-frame vertex transfer limit in bytes.
+    pub fn render_globe(
+        &mut self,
+        globe: &mut mercatia_core::globe::Globe,
+        visible: &[TileKey],
+        transfer_limit: u64,
+    ) -> Result<crate::resources::UploadProgress> {
+        let mut progress = crate::resources::UploadProgress {
+            bytes: 0,
+            pending_batches: 0,
+        };
+        if self.mode == RenderMode::Hybrid
+            && self.highlight_scene_revision != Some(globe.scene.revision())
+        {
+            self.objects.clear();
+            self.highlight_scene_revision = Some(globe.scene.revision());
+        }
+        if let Some(overlay) = &mut self.overlays {
+            let available = self
+                .budget
+                .saturating_sub(self.allocated + self.objects.bytes());
+            let overlay_budget = if globe.stationary_terrain_ready() {
+                // Terrain uploads have settled. Keep room for the bounded
+                // interactive geometry pass when it shares this budget.
+                let interaction_reserve = if self.mode == RenderMode::Hybrid {
+                    4 * 1024 * 1024
+                } else {
+                    0
+                };
+                available.saturating_sub(interaction_reserve)
+            } else {
+                available / 4 * 3
+            };
+            let tiles: Vec<_> = visible
+                .iter()
+                .filter_map(|key| {
+                    self.tiles
+                        .get(key)
+                        .map(|tile| (key.clone(), tile.imagery_bounds))
+                })
+                .collect();
+            progress = overlay.sync(
+                &self.device,
+                &self.queue,
+                &globe.scene,
+                &globe.camera,
+                &tiles,
+                overlay_budget,
+                if self.mode == RenderMode::Hybrid {
+                    transfer_limit.saturating_sub(1024 * 1024)
+                } else {
+                    transfer_limit
+                },
+            )?;
+        }
+        if self.mode != RenderMode::Textures {
+            let changes = if self.mode == RenderMode::Hybrid {
+                globe.prepare_interaction_objects()
+            } else {
+                globe.prepare_objects()
+            };
+            match changes {
+                Ok(changes) => {
+                    let upload = self.sync_objects_bounded(
+                        globe.prepared_scene(),
+                        &changes,
+                        transfer_limit.saturating_sub(progress.bytes),
+                    )?;
+                    progress.bytes += upload.bytes;
+                    progress.pending_batches += upload.pending_batches;
+                }
+                Err(Error::MissingCoverage) => {}
+                Err(error) => return Err(error),
+            }
+        }
+        self.render_terrain(&globe.camera, visible)?;
+        if self.mode != RenderMode::Textures {
+            self.render_objects(&globe.camera, &globe.scene)?;
+        }
+        self.composite_overlays(visible);
+        Ok(progress)
+    }
+
+    /// Candidate stationary completion for the selected mode. This indicates
+    /// submission state and has to be paired with presentation evidence.
+    pub fn object_detail_current(
+        &self,
+        globe: &mercatia_core::globe::Globe,
+        pending: usize,
+    ) -> bool {
+        pending == 0
+            && match self.mode {
+                RenderMode::Textures => globe.stationary_terrain_ready(),
+                RenderMode::Hybrid => globe.interaction_objects_current(),
+                _ => globe.objects_current(),
+            }
+    }
+
+    pub fn overlay_report(&self) -> Option<OverlayReport> {
+        let overlays = self.overlays.as_ref()?;
+        let (contributing_objects, _, contributing_sectors) = overlays.counts();
+        Some(OverlayReport {
+            completed: overlays.timing.completed,
+            discarded: overlays.timing.discarded,
+            worker_ns: overlays.timing.worker_ns,
+            raster_submissions: overlays.timing.raster_submissions,
+            contributing_sectors,
+            contributing_objects,
+        })
+    }
+
+    /// Reports whether a prepared base texture submitted for the view includes
+    /// contributions from this source identity. The terrain can occlude them.
+    pub fn overlay_contributes_object(&self, id: mercatia_core::scene::ObjectId) -> bool {
+        self.overlays
+            .as_ref()
+            .is_some_and(|tiles| tiles.contributes_object(id))
+    }
+
     /// Synchronizes changed object batches within a per-frame buffer upload limit.
     /// Poll on later frames to apply changes still pending.
     pub fn sync_objects_bounded(
@@ -56,7 +265,9 @@ impl Renderer {
             &self.device,
             prepared,
             changed,
-            self.budget.saturating_sub(self.allocated),
+            self.budget.saturating_sub(
+                self.allocated + self.overlays.as_ref().map_or(0, |tiles| tiles.bytes()),
+            ),
             transfer_limit_bytes,
         )
     }
@@ -69,6 +280,10 @@ impl Renderer {
     /// Reports whether a source identity is in the uploaded draw batches.
     pub fn contains_object(&self, id: mercatia_core::scene::ObjectId) -> bool {
         self.objects.contains_object(id)
+            || self
+                .overlays
+                .as_ref()
+                .is_some_and(|tiles| tiles.contains_highlight(id))
     }
 
     /// Device and queue must be the pair returned by the host's request_device.
@@ -169,6 +384,9 @@ impl Renderer {
         let (color, color_view, depth, depth_view) = Self::targets(device, size);
         Ok(Self {
             objects: crate::objects::Objects::new(device, format),
+            overlays: None,
+            mode: RenderMode::S5,
+            highlight_scene_revision: None,
             device: device.clone(),
             queue: queue.clone(),
             pipeline,
@@ -254,7 +472,9 @@ impl Renderer {
         self.size
     }
     pub fn allocated_bytes(&self) -> u64 {
-        self.allocated + self.objects.bytes()
+        self.allocated
+            + self.objects.bytes()
+            + self.overlays.as_ref().map_or(0, |tiles| tiles.bytes())
     }
     pub fn contains(&self, key: &TileKey) -> bool {
         self.tiles.contains_key(key)
@@ -269,7 +489,7 @@ impl Renderer {
         }
         let allocation = self.allocated - u64::from(self.size[0]) * u64::from(self.size[1]) * 8
             + u64::from(size[0]) * u64::from(size[1]) * 8;
-        if allocation + self.objects.bytes() > self.budget {
+        if allocation + self.allocated_bytes() - self.allocated > self.budget {
             return Err(Error::BudgetExceeded);
         }
         (self.color, self.color_view, self.depth, self.depth_view) = Self::targets(device, size);
@@ -295,6 +515,7 @@ impl Renderer {
             || pixels.len() != image.width as usize * image.height as usize * 4
             || mesh.vertices.is_empty()
             || mesh.indices.len() > u32::MAX as usize
+            || mesh.surface_indices > mesh.indices.len()
             || mesh
                 .indices
                 .iter()
@@ -304,7 +525,7 @@ impl Renderer {
         }
         let bytes = (mesh.vertices.len() * 20 + mesh.indices.len() * 4 + pixels.len() + 80) as u64;
         let old = self.tiles.get(&key).map_or(0, |t| t.bytes);
-        if self.allocated - old + bytes + self.objects.bytes() > self.budget {
+        if self.allocated_bytes() - old + bytes > self.budget {
             return Err(Error::BudgetExceeded);
         }
         let [w, s, e, n] = key.bounds()?;
@@ -408,6 +629,8 @@ impl Renderer {
                 uniform,
                 bind,
                 count: mesh.indices.len() as u32,
+                surface_count: mesh.surface_indices as u32,
+                imagery_bounds: image.bounds,
                 bytes,
             },
         );
@@ -415,6 +638,12 @@ impl Renderer {
     }
     /// Records and submits a frame. This timestamp is not a displayed-frame measurement.
     pub fn render(&self, camera: &Camera, visible: &[TileKey]) -> Result<()> {
+        self.render_terrain(camera, visible)?;
+        self.composite_overlays(visible);
+        Ok(())
+    }
+
+    fn render_terrain(&self, camera: &Camera, visible: &[TileKey]) -> Result<()> {
         if camera.viewport().size() != self.size {
             return Err(Error::InvalidData("camera/target size mismatch".into()));
         }
@@ -480,6 +709,53 @@ impl Renderer {
         self.queue.submit([encoder.finish()]);
         Ok(())
     }
+
+    fn composite_overlays(&self, visible: &[TileKey]) {
+        let Some(overlays) = &self.overlays else {
+            return;
+        };
+        let mut encoder = self.device.create_command_encoder(&Default::default());
+        {
+            let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("Mercatia terrain overlay"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view: &self.color_view,
+                    depth_slice: None,
+                    resolve_target: None,
+                    ops: wgpu::Operations {
+                        load: wgpu::LoadOp::Load,
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
+                    view: &self.depth_view,
+                    depth_ops: Some(wgpu::Operations {
+                        load: wgpu::LoadOp::Load,
+                        store: wgpu::StoreOp::Store,
+                    }),
+                    stencil_ops: None,
+                }),
+                ..Default::default()
+            });
+            pass.set_pipeline(&overlays.composite);
+            for key in visible {
+                if let Some(tile) = self.tiles.get(key) {
+                    let mut binds = overlays.binds(key).peekable();
+                    if binds.peek().is_none() {
+                        continue;
+                    }
+                    pass.set_bind_group(0, &tile.bind, &[]);
+                    pass.set_vertex_buffer(0, tile.vertex.slice(..));
+                    pass.set_index_buffer(tile.index.slice(..), wgpu::IndexFormat::Uint32);
+                    for bind in binds {
+                        pass.set_bind_group(1, bind, &[]);
+                        pass.draw_indexed(0..tile.surface_count, 0, 0..1);
+                    }
+                }
+            }
+        }
+        self.queue.submit([encoder.finish()]);
+    }
 }
 
 impl Renderer {
@@ -500,8 +776,13 @@ impl Renderer {
         camera: &Camera,
         scene: &mercatia_core::scene::Scene,
     ) -> Result<()> {
-        self.objects
-            .update_camera(&self.queue, camera, scene.selected(), scene.hovered())?;
+        self.objects.update_camera(
+            &self.queue,
+            camera,
+            scene.selected(),
+            scene.hovered(),
+            self.mode == RenderMode::Hybrid,
+        )?;
         let mut encoder = self.device.create_command_encoder(&Default::default());
         self.objects.draw(
             &mut encoder,

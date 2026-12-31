@@ -1,0 +1,7 @@
+﻿{
+    "events_lost":  0,
+    "log_buffers_lost":  0,
+    "real_time_buffers_lost":  0,
+    "session":  "MercatiaS5-2b2ffca775d445f2bb3e4271d280bd71",
+    "capture":  "presentmon.csv"
+}

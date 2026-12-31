@@ -1,9 +1,24 @@
+use mercatia_wgpu::renderer::RenderMode;
 use std::path::PathBuf;
 
 #[test]
 #[ignore = "requires a GPU for a depth and layer priority regression"]
 fn foreground_layer_is_opaque_over_the_base_polygon() {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/overlap-regression");
+    check_overlap(RenderMode::S5);
+}
+
+#[test]
+#[ignore = "requires a GPU for draped texture composition"]
+fn texture_and_hybrid_layers_cover_the_base_polygon() {
+    for mode in [RenderMode::Textures, RenderMode::Hybrid] {
+        check_overlap(mode);
+    }
+}
+
+fn check_overlap(mode: RenderMode) {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../target")
+        .join(format!("overlap-regression-{}", mode.name()));
     let data = root.join("data");
     if !data.exists() {
         mercatia_demo::generate::generate(&data, 1).unwrap();
@@ -16,7 +31,7 @@ fn foreground_layer_is_opaque_over_the_base_polygon() {
     let cache = std::env::var_os("MERCATIA_SNAPSHOT_CACHE")
         .map_or_else(|| root.join("cache"), PathBuf::from);
     let output = root.join("capture.png");
-    mercatia_demo::snapshot::snapshot(&data, &cache, &output, Some("dateline")).unwrap();
+    mercatia_demo::snapshot::snapshot_mode(&data, &cache, &output, Some("dateline"), mode).unwrap();
     let pixels = image::open(output).unwrap().to_rgba8();
 
     // Sample interiors, several pixels away from the polygons' shared edges.

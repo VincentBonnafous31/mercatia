@@ -1,0 +1,703 @@
+﻿{
+  "backend": "Vulkan",
+  "driver": "NVIDIA 610.88",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "optimized": true,
+  "physical_viewport": [
+    1920,
+    1080
+  ],
+  "render_mode": "hybrid",
+  "scenarios": [
+    {
+      "criteria": [
+        {
+          "evidence": [],
+          "id": "SC-003",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Passed"
+        },
+        {
+          "evidence": [],
+          "id": "SC-005",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-006",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Unmeasured"
+        },
+        {
+          "evidence": [],
+          "id": "SC-007",
+          "reason": "Three measured passes are evaluated separately.",
+          "verdict": "Passed"
+        }
+      ],
+      "passes": [
+        {
+          "click_latency_p95_ns": null,
+          "click_within_100_ms": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Unmeasured"
+            }
+          ],
+          "edited_display_ns": null,
+          "first_full_detail_submission_ns": 7159000,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "hover_within_100_ms": null,
+          "incidents": [],
+          "input_matches": 90,
+          "input_total": 90,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 1038797700,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": 10003310500,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 276578304,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 24000000,
+                  "tracked_gpu_bytes": 16588800,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 386646016,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211157744,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 386646016,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 213051664,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "positioning",
+              "submitted_frames": 3040
+            },
+            {
+              "duration_ns": 60003133500,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 386646016,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211157744,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 392081408,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 397008896,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "navigation",
+              "submitted_frames": 18292
+            },
+            {
+              "duration_ns": 5001044400,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 392081408,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 392278016,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 392278016,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "stationary",
+              "submitted_frames": 1607
+            },
+            {
+              "duration_ns": 427034900,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 392278016,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 397312000,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28572488,
+                  "tracked_gpu_bytes": 211210176,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 397312000,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "editing",
+              "submitted_frames": 121
+            }
+          ],
+          "repetition": 0,
+          "valid_protocol": true,
+          "visual_candidate_count": 90
+        },
+        {
+          "click_latency_p95_ns": null,
+          "click_within_100_ms": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Passed"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Passed"
+            }
+          ],
+          "edited_display_ns": null,
+          "first_full_detail_submission_ns": 6446000,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "hover_within_100_ms": null,
+          "incidents": [],
+          "input_matches": 90,
+          "input_total": 90,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 1039198300,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": 10000258000,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 308355072,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 24000000,
+                  "tracked_gpu_bytes": 16588800,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 391651328,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211157744,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 391782400,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211158272,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "positioning",
+              "submitted_frames": 2914
+            },
+            {
+              "duration_ns": 60002215300,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 391651328,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211157744,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 394739712,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 397029376,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "navigation",
+              "submitted_frames": 16394
+            },
+            {
+              "duration_ns": 5002058100,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 394739712,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 394805248,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 394805248,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "stationary",
+              "submitted_frames": 1339
+            },
+            {
+              "duration_ns": 465038200,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 394805248,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 399491072,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28572488,
+                  "tracked_gpu_bytes": 211210176,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 399491072,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "editing",
+              "submitted_frames": 106
+            }
+          ],
+          "repetition": 1,
+          "valid_protocol": true,
+          "visual_candidate_count": 90
+        },
+        {
+          "click_latency_p95_ns": null,
+          "click_within_100_ms": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Passed"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Passed"
+            }
+          ],
+          "edited_display_ns": null,
+          "first_full_detail_submission_ns": 5574100,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "hover_within_100_ms": null,
+          "incidents": [],
+          "input_matches": 90,
+          "input_total": 90,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 1054875200,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": 10005354100,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 315629568,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 24000000,
+                  "tracked_gpu_bytes": 16588800,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 393932800,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211157744,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 393932800,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211158272,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "positioning",
+              "submitted_frames": 2582
+            },
+            {
+              "duration_ns": 60001909900,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 393932800,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211157744,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 395972608,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 396103680,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "navigation",
+              "submitted_frames": 16514
+            },
+            {
+              "duration_ns": 5000826400,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 395972608,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 396038144,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 396038144,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "stationary",
+              "submitted_frames": 1603
+            },
+            {
+              "duration_ns": 433859100,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 396038144,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 401235968,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28572488,
+                  "tracked_gpu_bytes": 211210176,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 401235968,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "editing",
+              "submitted_frames": 112
+            }
+          ],
+          "repetition": 2,
+          "valid_protocol": true,
+          "visual_candidate_count": 90
+        },
+        {
+          "click_latency_p95_ns": null,
+          "click_within_100_ms": null,
+          "criteria": [
+            {
+              "evidence": [],
+              "id": "SC-003",
+              "reason": "Source identity at each input and witness selection after edit.",
+              "verdict": "Passed"
+            },
+            {
+              "evidence": [],
+              "id": "SC-005",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-006",
+              "reason": "Presentation capture and exact frame correlation unavailable",
+              "verdict": "Unmeasured"
+            },
+            {
+              "evidence": [],
+              "id": "SC-007",
+              "reason": "Phase, memory and incident evidence for the passage.",
+              "verdict": "Passed"
+            }
+          ],
+          "edited_display_ns": null,
+          "first_full_detail_submission_ns": 6181400,
+          "full_detail_display_ns": null,
+          "hover_latency_p95_ns": null,
+          "hover_within_100_ms": null,
+          "incidents": [],
+          "input_matches": 90,
+          "input_total": 90,
+          "navigation_pacing": null,
+          "navigation_segments": [],
+          "observed_dropped_frames": null,
+          "phases": [
+            {
+              "duration_ns": 995192300,
+              "memory": null,
+              "phase": "loading",
+              "submitted_frames": 0
+            },
+            {
+              "duration_ns": 10002341200,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 324042752,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 24000000,
+                  "tracked_gpu_bytes": 16588800,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 394620928,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211157744,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 394752000,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211158272,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "positioning",
+              "submitted_frames": 2944
+            },
+            {
+              "duration_ns": 60001501900,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 394620928,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28512816,
+                  "tracked_gpu_bytes": 211157744,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 397586432,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 399228928,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "navigation",
+              "submitted_frames": 18152
+            },
+            {
+              "duration_ns": 5000803800,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 397586432,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 397651968,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 397651968,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "stationary",
+              "submitted_frames": 1585
+            },
+            {
+              "duration_ns": 426918600,
+              "memory": {
+                "first": {
+                  "resident_cpu_bytes": 397651968,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "last": {
+                  "resident_cpu_bytes": 402477056,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28572488,
+                  "tracked_gpu_bytes": 211210176,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                },
+                "peak": {
+                  "resident_cpu_bytes": 402477056,
+                  "resident_gpu_bytes": null,
+                  "tracked_cpu_bytes": 28589392,
+                  "tracked_gpu_bytes": 211225536,
+                  "unavailable_reason": "GPU process residency has no qualified collector in this campaign. CPU values are sampled."
+                }
+              },
+              "phase": "editing",
+              "submitted_frames": 111
+            }
+          ],
+          "repetition": 3,
+          "valid_protocol": true,
+          "visual_candidate_count": 90
+        }
+      ],
+      "scenario": "C"
+    }
+  ],
+  "schema_version": 1,
+  "seed": 1,
+  "system": "windows"
+}

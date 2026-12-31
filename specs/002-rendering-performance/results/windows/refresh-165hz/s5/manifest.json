@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "render_mode": "s5",
+  "pid": 28744,
+  "os": "windows",
+  "arch": "x86_64",
+  "optimized": true,
+  "calibration": false,
+  "seed": 1,
+  "scenarios": [
+    "B",
+    "A",
+    "C"
+  ],
+  "physical_viewport": [
+    1920,
+    1080
+  ],
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "driver": "NVIDIA 610.88",
+  "backend": "Vulkan",
+  "upload_bytes": 16777216,
+  "moving_vertices": 90000,
+  "stationary_vertices": 350000,
+  "estimated_utc_start_ns": 1798697752455810300
+}

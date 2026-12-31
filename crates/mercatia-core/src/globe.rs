@@ -1,4 +1,5 @@
 //! Shared CPU controller for the two S5 presentations.
+pub use crate::preparation_worker::PreparationTiming;
 use crate::{
     cache::{Budgets, TileCache},
     camera::{Camera, Projection, Viewport},
@@ -31,6 +32,9 @@ pub struct Globe {
     detail_selector: Option<DetailSelector>,
     navigation_active: bool,
     object_view: Option<View>,
+    interaction_scene: Option<crate::scene::Scene>,
+    projected_detail: bool,
+    local_terrain_refinement: bool,
     index: crate::picking::PickIndex,
     pub camera: Camera,
     initial: Camera,
@@ -82,6 +86,9 @@ impl Globe {
             detail_selector: None,
             navigation_active: false,
             object_view: None,
+            interaction_scene: None,
+            projected_detail: false,
+            local_terrain_refinement: false,
             index,
             initial: camera.clone(),
             camera,
@@ -163,6 +170,50 @@ impl Globe {
             false
         }
     }
+
+    fn precision_tiles(&self) -> Result<Vec<TileKey>> {
+        if !self.local_terrain_refinement || self.camera.distance() >= 120.0 {
+            return Ok(vec![]);
+        }
+        let mut footprint = Vec::new();
+        for root in 0..2 {
+            let root = crate::overlay::Sector::new(0, root, 0)?;
+            let regions = root.detail_regions(&self.camera, 64);
+            if regions.contains(&root) {
+                return Ok(vec![]);
+            }
+            footprint.extend(regions);
+        }
+        let max_level = self
+            .source
+            .manifest()
+            .levels
+            .iter()
+            .copied()
+            .max()
+            .unwrap_or(0);
+        for level in (12..=max_level).rev() {
+            let mut keys = std::collections::BTreeSet::new();
+            for region in &footprint {
+                let (detail, x, y) = region.address();
+                if detail < level {
+                    break;
+                }
+                keys.insert((x >> (detail - level), y >> (detail - level)));
+            }
+            if keys.is_empty() || footprint.iter().any(|region| region.address().0 < level) {
+                continue;
+            }
+            let keys: Vec<_> = keys
+                .into_iter()
+                .map(|(x, y)| self.key(level, x, y, Kind::Height))
+                .collect();
+            if keys.iter().all(|key| self.available(key)) {
+                return Ok(keys);
+            }
+        }
+        Ok(vec![])
+    }
     /// Polls bounded I/O and prepares at most two terrain meshes per frame.
     pub fn update(&mut self) -> Result<(Vec<ReadyTerrain>, Vec<TileKey>)> {
         let moving = self.detail_selector.is_some() && self.navigation_active;
@@ -208,8 +259,21 @@ impl Globe {
         for x in 0..2 {
             self.visit(self.key(0, x, 0, Kind::Height), &mut wanted, &mut visible);
         }
+        let precision = self.precision_tiles()?;
+        if !precision.is_empty()
+            && precision
+                .iter()
+                .all(|key| self.terrain_prepared.contains(key))
+        {
+            visible.clone_from(&precision);
+            wanted.clone_from(&precision);
+        }
         wanted.sort_by_key(|k| (k.level, k.y, k.x));
         wanted.dedup();
+        if !precision.is_empty() && precision != wanted {
+            wanted.retain(|key| !precision.contains(key));
+            wanted.splice(..0, precision.iter().cloned());
+        }
         for key in &wanted {
             for kind in [Kind::Height, Kind::Imagery] {
                 let key = TileKey {
@@ -272,7 +336,82 @@ impl Globe {
     /// Enables budgeted object detail for a workload controlled by the host.
     pub fn configure_object_detail(&mut self, budget: LodBudget) {
         self.detail_selector = Some(DetailSelector::new(budget));
+        if let Some(selector) = &mut self.detail_selector {
+            selector.set_projected(self.projected_detail);
+        }
         self.object_view = None;
+    }
+
+    /// Opt in to projected-error-based geometric subdivision.
+    pub fn set_projected_object_detail(&mut self, enabled: bool) {
+        self.projected_detail = enabled;
+        if enabled && self.detail_selector.is_none() {
+            // The instrumented host configures its own reference budgets.
+            if let Ok(budget) = LodBudget::new(350_000, 1_000_000) {
+                self.configure_object_detail(budget);
+            }
+        } else if let Some(selector) = &mut self.detail_selector {
+            selector.set_projected(enabled);
+        }
+    }
+
+    /// Prefer complete local terrain coverage at close range for texture draping.
+    /// Until all required local meshes are ready, the regular terrain remains visible.
+    pub fn set_local_terrain_refinement(&mut self, enabled: bool) {
+        self.local_terrain_refinement = enabled;
+    }
+
+    /// Indicates whether the terrain has settled with the camera at rest.
+    pub fn stationary_terrain_ready(&self) -> bool {
+        self.terrain_settled && !self.navigation_active
+    }
+
+    /// Prepare a bounded geometry pass from the hovered and selected objects.
+    /// Call instead of preparing the full scene when using the hybrid mode.
+    pub fn prepare_interaction_objects(&mut self) -> Result<Vec<crate::prepared::BatchId>> {
+        if self
+            .interaction_scene
+            .as_ref()
+            .is_some_and(|snapshot| snapshot.revision() != self.scene.revision())
+        {
+            self.prepared = crate::prepared::PreparedScene::default();
+        }
+        if self.interaction_scene.as_ref().is_none_or(|snapshot| {
+            snapshot.revision() != self.scene.revision()
+                || snapshot.hovered() != self.scene.hovered()
+                || snapshot.selected() != self.scene.selected()
+        }) {
+            self.interaction_scene = Some(self.scene.interaction_subset());
+        }
+        let scene = self
+            .interaction_scene
+            .as_ref()
+            .ok_or(crate::error::Error::StaleGeneration)?;
+        let mut selector = DetailSelector::new(LodBudget::new(12_000, 24_000)?);
+        selector.set_projected(true);
+        let view = View {
+            surface_revision: self.surface_revision,
+            settled: self.terrain_settled,
+            detail: Some(selector.select(&self.camera, self.navigation_active)),
+            moving: self.navigation_active,
+        };
+        self.object_view = Some(view);
+        self.object_worker
+            .update(scene, &self.camera, &self.surface, view, &mut self.prepared)
+    }
+
+    /// Whether the stationary interaction pass has published the current source revision.
+    pub fn interaction_objects_current(&self) -> bool {
+        self.stationary_terrain_ready()
+            && self
+                .interaction_scene
+                .as_ref()
+                .zip(self.object_view)
+                .is_some_and(|(scene, view)| {
+                    !view.moving
+                        && view.surface_revision == self.surface_revision
+                        && self.object_worker.current(scene, &self.camera, view)
+                })
     }
 
     /// Report whether navigation is active. The next preparation poll uses the
@@ -290,6 +429,11 @@ impl Globe {
                     && view.surface_revision == self.surface_revision
                     && self.object_worker.current(&self.scene, &self.camera, view)
             })
+    }
+
+    /// Returns cumulative background preparation measurements for this globe.
+    pub fn object_preparation_timing(&self) -> PreparationTiming {
+        self.object_worker.timing()
     }
 
     pub fn surface(&self) -> &crate::draping::TileSurface {

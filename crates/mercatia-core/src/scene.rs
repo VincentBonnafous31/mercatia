@@ -68,6 +68,9 @@ pub(crate) struct ObjectBounds {
     pub(crate) radius: f64,
     pub(crate) surface_center: DVec3,
     pub(crate) normal: DVec3,
+    pub(crate) longitude: f64,
+    pub(crate) latitude: f64,
+    pub(crate) angular_radius: f64,
 }
 
 impl ObjectBounds {
@@ -90,6 +93,13 @@ impl ObjectBounds {
             radius,
             surface_center,
             normal: reference.basis()[2],
+            longitude: reference.longitude(),
+            latitude: reference.latitude(),
+            angular_radius: (2.0
+                * (radius / (2.0 * crate::geodesy::SEMI_MINOR))
+                    .min(1.0)
+                    .asin())
+            .to_degrees(),
         }
     }
 }
@@ -123,10 +133,29 @@ pub struct Scene {
     selected: Option<ObjectId>,
 }
 impl Scene {
+    pub(crate) fn interaction_subset(&self) -> Self {
+        Self {
+            objects: Arc::new(
+                [self.hovered, self.selected]
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|id| self.object(id).map(|object| (id, object.clone())))
+                    .collect(),
+            ),
+            layers: self.layers.clone(),
+            sources: Vec::new(),
+            revision: self.revision,
+            hovered: self.hovered,
+            selected: self.selected,
+        }
+    }
+
     pub fn revision(&self) -> u64 {
         self.revision
     }
-    pub(crate) fn same_objects(&self, other: &Self) -> bool {
+    /// True when snapshots share the same immutable object map.
+    /// This does not compare the hover and selection states.
+    pub fn same_objects(&self, other: &Self) -> bool {
         Arc::ptr_eq(&self.objects, &other.objects)
     }
     pub fn objects(&self) -> impl Iterator<Item = &Object> {

@@ -7,7 +7,7 @@ use mercatia_core::{
     pick_result::PickResult,
     tiles::TileKey,
 };
-use mercatia_wgpu::renderer::{OUTPUT_FORMAT, Renderer};
+use mercatia_wgpu::renderer::{OUTPUT_FORMAT, RenderMode, Renderer};
 
 pub struct GlobeWidget {
     pub globe: Globe,
@@ -28,6 +28,7 @@ pub struct ScriptedFrame {
     pub pick: Option<PickResult>,
     pub pending_object_batches: usize,
     pub object_upload_bytes: u64,
+    pub full_detail: bool,
 }
 impl GlobeWidget {
     pub fn new(state: egui_wgpu::RenderState, globe: Globe) -> Result<Self> {
@@ -52,6 +53,11 @@ impl GlobeWidget {
     }
     pub fn renderer(&self) -> &Renderer {
         &self.renderer
+    }
+
+    /// Select the object representation before showing the widget.
+    pub fn configure_render_mode(&mut self, mode: RenderMode) -> Result<()> {
+        self.renderer.configure_render_mode(&mut self.globe, mode)
     }
     /// Drag to rotate, secondary drag to tilt, wheel to zoom, R to reset.
     pub fn show(&mut self, ui: &mut egui::Ui) -> Result<WidgetResponse> {
@@ -90,13 +96,6 @@ impl GlobeWidget {
             self.globe.reset()?;
         }
         let visible = self.prepare_terrain()?;
-        match self.globe.prepare_objects() {
-            Ok(changed) => self
-                .renderer
-                .sync_objects(self.globe.prepared_scene(), &changed)?,
-            Err(Error::MissingCoverage) => {}
-            Err(error) => self.globe.diagnostics.push(error.to_string()),
-        }
         let pointer = response
             .hover_pos()
             .map(|pos| physical_pointer([pos.x, pos.y], [rect.min.x, rect.min.y], scale))
@@ -117,7 +116,9 @@ impl GlobeWidget {
         } else {
             self.globe.scene.hover(None)?;
         }
-        self.draw(ui, rect, &visible)?;
+        self.renderer
+            .render_globe(&mut self.globe, &visible, 16 * 1024 * 1024)?;
+        self.draw(ui, rect);
         Ok(WidgetResponse {
             hover,
             selection,
@@ -153,17 +154,17 @@ impl GlobeWidget {
         let pick = pointer
             .map(|(pixel, select)| self.globe.point(pixel, select))
             .transpose()?;
-        let changed = self.globe.prepare_objects()?;
-        let upload = self.renderer.sync_objects_bounded(
-            self.globe.prepared_scene(),
-            &changed,
-            upload_bytes,
-        )?;
-        self.draw(ui, rect, &visible)?;
+        let upload = self
+            .renderer
+            .render_globe(&mut self.globe, &visible, upload_bytes)?;
+        self.draw(ui, rect);
         Ok(ScriptedFrame {
             pick,
             pending_object_batches: upload.pending_batches,
             object_upload_bytes: upload.bytes,
+            full_detail: self
+                .renderer
+                .object_detail_current(&self.globe, upload.pending_batches),
         })
     }
 
@@ -197,10 +198,7 @@ impl GlobeWidget {
         Ok(visible)
     }
 
-    fn draw(&self, ui: &egui::Ui, rect: egui::Rect, visible: &[TileKey]) -> Result<()> {
-        self.renderer.render(&self.globe.camera, visible)?;
-        self.renderer
-            .render_objects(&self.globe.camera, &self.globe.scene)?;
+    fn draw(&self, ui: &egui::Ui, rect: egui::Rect) {
         ui.painter().image(
             self.texture,
             rect,
@@ -208,7 +206,6 @@ impl GlobeWidget {
             egui::Color32::WHITE,
         );
         ui.ctx().request_repaint();
-        Ok(())
     }
 }
 impl Drop for GlobeWidget {

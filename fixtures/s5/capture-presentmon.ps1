@@ -99,16 +99,18 @@ try {
     Start-Sleep -Seconds 2
     $mercatiaLoss = [MercatiaTraceStatus]::Read($mercatiaSession, $true)
     $mercatiaStarted = $false
-    @{
-        session = $mercatiaSession
-        capture = 'presentmon.csv'
-        events_lost = $mercatiaLoss[0]
-        log_buffers_lost = $mercatiaLoss[1]
-        real_time_buffers_lost = $mercatiaLoss[2]
-    } | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath $mercatiaStatus
 } finally {
     if ($mercatiaStarted) {
         try { $null = [MercatiaTraceStatus]::Read($mercatiaSession, $true) } catch { Write-Warning $_ }
     }
     if (-not $mercatiaMonitor.WaitForExit(10000)) { Stop-Process -InputObject $mercatiaMonitor }
+    $mercatiaMonitor.WaitForExit()
 }
+@{
+    session = $mercatiaSession
+    capture = 'presentmon.csv'
+    events_lost = $mercatiaLoss[0]
+    log_buffers_lost = $mercatiaLoss[1]
+    real_time_buffers_lost = $mercatiaLoss[2]
+} | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath "$mercatiaStatus.tmp"
+Move-Item -LiteralPath "$mercatiaStatus.tmp" -Destination $mercatiaStatus
